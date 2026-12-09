@@ -1,0 +1,17 @@
+name = "decode007"
+version = "0.1.0"
+defaultTargets = ["Decode"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Announced statements imported unmodified from the public mirror at the pinned commit;
+# they are used only as explicit hypotheses.
+[[require]]
+name = "statements_12_07"
+git = "https://github.com/riccardobrasca/statements_12_07"
+rev = "cf33598912f22fb27710f3dc09dba2623aa1c0af"
+
+[[lean_lib]]
+name = "Decode"
