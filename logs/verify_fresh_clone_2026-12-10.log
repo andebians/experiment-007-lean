@@ -1,0 +1,2123 @@
+== environment ==
+2026-12-10T00:42:05Z
+Darwin arm64
+commit: a1e013a7d8e3edc55eef858a852ca7c7496526e7
+lean-toolchain: leanprover/lean4:v4.33.1
+LEAN_NUM_THREADS=4
+Python 3.15.2
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== sources (sha256) ==
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+b6db312a0f512d2dfe30ed7e3f9f6f761c71a4a28424f5cb96cf9185dbb5caf0  lakefile.toml
+52aac6fa3833c812814448e8dd6d33f9bdbf2c951e64ec4d28b8b3ad85ef93bc  lake-manifest.json
+1622d336f0483a68878645fa1b7705c7ddbeb39dbbc3593950b66f04c828fc0a  certxiv.json
+1e523a872185f8dd7d7d21db7cc0fbfae2edb18808027cf8d016b1bb90ceb449  Decode.lean
+a9443ebce311a665fc00fb4d1c26de61bd8d60cadededf5a87ee4df509ffb252  Decode/Hypotheses.lean
+bf593b63dd08f4821c4b7b50e11a81d43006146d26e90874f16c8b7bca58e1df  Decode/Height.lean
+a2f023c0847f6b27ccd04a658bb3f22c8c8fed6babcbd2da9e99a7cc7de1bbb3  Decode/Sharp.lean
+21e750a8676c3dc75695aaf333b78949950ff8f77d0b35c37068aa567f891c53  Decode/SharpReal.lean
+387b34b8a6c75d57c5183edc3d1a480b699f82867623c7d9d5585feef593b13d  Decode/Decoding.lean
+8e3c5c1e2619c919e018a0b116a20fc276afce8c318cada0e176930a61877a45  Decode/Tail.lean
+30fa674bf100901aa22e769ddddc9c3cb3c6ea0b1274c4c75300a4b33095a8fe  Decode/Audit.lean
+5779e0a1af95f78404450e8ea0bc3b6ca4870af28d0ad9905c2a7b427772d410  DecodeUpstream.lean
+6b7f2106a57f6c0b2a6c6c0e93ca24df9e5e95f760789dbb7a7461023a7fcc66  DecodeUpstream/Bridge.lean
+8a156a1eba858db50d0836be40f816ccce14008528089b9650cc31febc4714b4  DecodeUpstream/Audit.lean
+28ce76ed23497037baffb480eef330a9dc550ee165085c8cca96f4c8adf4d29b  verify.sh
+d3ec37d3dab6d1b978dad34d79c0e2491527fdb2e6725ec97e909520d658cbcc  verify_generated.py
+5357ea49fe0abfd0e233a7ddbd7460d8b6f59b3136ef862e4691afa462ab3472  verify_numerics.py
+4391875e1c48a341f0ef423a5ac24832ec2d8a2348ce3cf947a0c37fbb78e237  tools/check_axioms.py
+3c9654dd26b9fafb824f34ebcc5121ca077cc5f44353c395e0809a703827a4db  tools/check_build_log.py
+240ca2d16577f7b53c986b5851e593b5585aab298ff98154918880ab74d58c97  tools/check_pins.py
+1783bf8f6009140d85dc8ff81ea919358df15cf755b1fc5e82d3bc455052cc69  tools/compare_rev3.py
+acf71b6e31ac8926d8eb1ad09db81e400b8276522bd0c150622296af91fa9f5a  tools/gen_audit.py
+14d198b814e611fe4c2ac3dc4063113c85c307e1a16a51e8260e486dba2f615c  tools/gen_bridge.py
+bc1155aa873842ff30e06a0b1bb5107c1fc5a1f92a293d5af578bba222d1a66f  tools/scan_forbidden.py
+c108a6a8b0b4c95ca9dac0b6505ca576dba8f232c7d2c29ae4ae4fa44f938e4f  tools/test_verify_cases.sh
+1cc46b1860800157ee0eb647864ae8a5a8a90fc43cbcd49632152837b1073837  code/check.py
+6f4c7d8a610f0b8734808a6b065e362fbf94f3edd62a30924a9a50fe70387776  code/check_improved.py
+2949489e147ba66531bca32b40cb47281ce202c370b6074c4b7eadc43cc3772a  code/check_sharp.py
+0c05cc40c327140c952b4b88ee5261d7eb1ecf24b0e33f99e72ac0fe9b2f99b3  code/check_uniqueness.py
+0498a251dbd7eee2b762a66ed8e0fe231d919687b3c9102187a5578cf5e5a2e5  expected/check_improved_output.txt
+6bea3ec3bdba87b7da6ef957ca885b67e97d1d1fed4cf151197f13036ce4ec98  expected/check_output.txt
+9fd197cea4e64088c99ca7dab5633775e8d36e94bcbaf43079b8be36f868c9a7  expected/check_sharp_output.txt
+f1f11bfb8d55abd051d6623bd1eb28a281e1aecb457b56432cd92537404dbf10  expected/check_uniqueness_output.txt
+ebc50b565ded550166da98a32495e8e60fe6847afa86c4aa7910121cdd65580d  reference/axioms_rev2_2026-12-09.log
+== 1. scan for forbidden constructs ==
+scanned 11 file(s): no forbidden constructs
+== 2. generated files ==
+Decode/Audit.lean is identical to the output of tools/gen_audit.py
+DecodeUpstream/Bridge.lean is identical to the output of tools/gen_bridge.py bridge
+DecodeUpstream/Audit.lean is identical to the output of tools/gen_bridge.py audit
+generated files: all up to date
+== 3. numerical tests ==
+Python 3.15.2
+code/check.py (sha256 1cc46b1860800157ee0eb647864ae8a5a8a90fc43cbcd49632152837b1073837), 0.0 s
+  output identical to expected/check_output.txt (1 lines)
+code/check_improved.py (sha256 6f4c7d8a610f0b8734808a6b065e362fbf94f3edd62a30924a9a50fe70387776), 0.6 s
+  output identical to expected/check_improved_output.txt (1 lines)
+code/check_sharp.py (sha256 2949489e147ba66531bca32b40cb47281ce202c370b6074c4b7eadc43cc3772a), 2.0 s
+  output identical to expected/check_sharp_output.txt (19 lines)
+code/check_uniqueness.py (sha256 0c05cc40c327140c952b4b88ee5261d7eb1ecf24b0e33f99e72ac0fe9b2f99b3), 4.3 s
+  output identical to expected/check_uniqueness_output.txt (5 lines)
+numerical checks: all 4 passed
+== fetching dependencies and Mathlib cache ==
+info: statements_12_07: cloning https://github.com/riccardobrasca/statements_12_07
+info: statements_12_07: checking out revision 'cf33598912f22fb27710f3dc09dba2623aa1c0af'
+info: formal_conjectures: cloning https://github.com/google-deepmind/formal-conjectures
+info: formal_conjectures: checking out revision '599cfdfc8758de33186b134b3da34563305b7e9c'
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+✔ [3/27] Built Cache.Cli (284ms)
+✔ [4/27] Built Cache.Lean (313ms)
+✔ [7/27] Built Cache.Infra (267ms)
+✔ [8/27] Built Cache.Cli:c.o (247ms)
+✔ [9/27] Built Cache.Lean:c.o (216ms)
+✔ [10/27] Built Cache.Infra:c.o (97ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (482ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (479ms)
+✔ [13/27] Built Cache.IO (647ms)
+✔ [14/27] Built Cache.Hashing (454ms)
+✔ [15/27] Built Cache.IO:c.o (602ms)
+✔ [16/27] Built Cache.Hashing:c.o (183ms)
+✔ [17/27] Built Cache.Requests (870ms)
+✔ [18/27] Built Cache.Marker (376ms)
+✔ [19/27] Built Cache.Marker:c.o (70ms)
+✔ [20/27] Built Cache.Query (415ms)
+✔ [21/27] Built Cache.Query:c.o (137ms)
+✔ [22/27] Built Cache.Requests:c.o (1.1s)
+✔ [23/27] Built Cache.Warning (411ms)
+✔ [24/27] Built Cache.Warning:c.o (125ms)
+✔ [25/27] Built Cache.Main (603ms)
+✔ [26/27] Built Cache.Main:c.o (388ms)
+✔ [27/27] Built cache:exe (946ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8690 = 0%, 25 KB/s], Decompressed: 0Downloaded: 16 file(s) [attempted 16/8690 = 0%, 33 KB/s], Decompressed: 14Downloaded: 33 file(s) [attempted 33/8690 = 0%, 73 KB/s], Decompressed: 29Downloaded: 63 file(s) [attempted 63/8690 = 0%, 383 KB/s], Decompressed: 59Downloaded: 83 file(s) [attempted 83/8690 = 0%, 121 KB/s], Decompressed: 79Downloaded: 118 file(s) [attempted 118/8690 = 1%, 116 KB/s], Decompressed: 109Downloaded: 147 file(s) [attempted 147/8690 = 1%, 480 KB/s], Decompressed: 138Downloaded: 192 file(s) [attempted 192/8690 = 2%, 750 KB/s], Decompressed: 182Downloaded: 231 file(s) [attempted 231/8690 = 2%, 734 KB/s], Decompressed: 211Downloaded: 269 file(s) [attempted 269/8690 = 3%, 37 KB/s], Decompressed: 250Downloaded: 298 file(s) [attempted 298/8690 = 3%, 78 KB/s], Decompressed: 288Downloaded: 336 file(s) [attempted 336/8690 = 3%, 94 KB/s], Decompressed: 327Downloaded: 385 file(s) [attempted 385/8690 = 4%, 244 KB/s], Decompressed: 375Downloaded: 424 file(s) [attempted 424/8690 = 4%, 56 KB/s], Decompressed: 414Downloaded: 471 file(s) [attempted 471/8690 = 5%, 57 KB/s], Decompressed: 462Downloaded: 520 file(s) [attempted 520/8690 = 5%, 588 KB/s], Decompressed: 510Downloaded: 558 file(s) [attempted 558/8690 = 6%, 34 KB/s], Decompressed: 539Downloaded: 597 file(s) [attempted 597/8690 = 6%, 303 KB/s], Decompressed: 577Downloaded: 635 file(s) [attempted 635/8690 = 7%, 417 KB/s], Decompressed: 616Downloaded: 674 file(s) [attempted 674/8690 = 7%, 448 KB/s], Decompressed: 664Downloaded: 712 file(s) [attempted 712/8690 = 8%, 101 KB/s], Decompressed: 703Downloaded: 751 file(s) [attempted 751/8690 = 8%, 659 KB/s], Decompressed: 741Downloaded: 789 file(s) [attempted 789/8690 = 9%, 456 KB/s], Decompressed: 780Downloaded: 828 file(s) [attempted 828/8690 = 9%, 304 KB/s], Decompressed: 818Downloaded: 867 file(s) [attempted 867/8690 = 9%, 51 KB/s], Decompressed: 857Downloaded: 906 file(s) [attempted 906/8690 = 10%, 67 KB/s], Decompressed: 895Downloaded: 953 file(s) [attempted 953/8690 = 10%, 230 KB/s], Decompressed: 934Downloaded: 992 file(s) [attempted 992/8690 = 11%, 165 KB/s], Decompressed: 982Downloaded: 1040 file(s) [attempted 1040/8690 = 11%, 23 KB/s], Decompressed: 1030Downloaded: 1080 file(s) [attempted 1080/8690 = 12%, 22 KB/s], Decompressed: 1069Downloaded: 1117 file(s) [attempted 1117/8690 = 12%, 254 KB/s], Decompressed: 1107Downloaded: 1156 file(s) [attempted 1156/8690 = 13%, 137 KB/s], Decompressed: 1146Downloaded: 1194 file(s) [attempted 1194/8690 = 13%, 574 KB/s], Decompressed: 1184Downloaded: 1233 file(s) [attempted 1233/8690 = 14%, 71 KB/s], Decompressed: 1223Downloaded: 1271 file(s) [attempted 1271/8690 = 14%, 284 KB/s], Decompressed: 1261Downloaded: 1319 file(s) [attempted 1319/8690 = 15%, 88 KB/s], Decompressed: 1310Downloaded: 1367 file(s) [attempted 1367/8690 = 15%, 351 KB/s], Decompressed: 1358Downloaded: 1416 file(s) [attempted 1416/8690 = 16%, 148 KB/s], Decompressed: 1406Downloaded: 1454 file(s) [attempted 1454/8690 = 16%, 359 KB/s], Decompressed: 1425Downloaded: 1502 file(s) [attempted 1502/8690 = 17%, 97 KB/s], Decompressed: 1493Downloaded: 1541 file(s) [attempted 1541/8690 = 17%, 143 KB/s], Decompressed: 1531Downloaded: 1579 file(s) [attempted 1579/8690 = 18%, 81 KB/s], Decompressed: 1570Downloaded: 1618 file(s) [attempted 1618/8690 = 18%, 395 KB/s], Decompressed: 1608Downloaded: 1657 file(s) [attempted 1657/8690 = 19%, 175 KB/s], Decompressed: 1647Downloaded: 1695 file(s) [attempted 1695/8690 = 19%, 131 KB/s], Decompressed: 1685Downloaded: 1733 file(s) [attempted 1733/8690 = 19%, 1147 KB/s], Decompressed: 1724Downloaded: 1781 file(s) [attempted 1781/8690 = 20%, 312 KB/s], Decompressed: 1772Downloaded: 1830 file(s) [attempted 1830/8690 = 21%, 269 KB/s], Decompressed: 1820Downloaded: 1878 file(s) [attempted 1878/8690 = 21%, 135 KB/s], Decompressed: 1868Downloaded: 1916 file(s) [attempted 1916/8690 = 22%, 127 KB/s], Decompressed: 1897Downloaded: 1955 file(s) [attempted 1955/8690 = 22%, 79 KB/s], Decompressed: 1935Downloaded: 1984 file(s) [attempted 1984/8690 = 22%, 262 KB/s], Decompressed: 1974Downloaded: 2032 file(s) [attempted 2032/8690 = 23%, 128 KB/s], Decompressed: 2022Downloaded: 2071 file(s) [attempted 2071/8690 = 23%, 121 KB/s], Decompressed: 2051Downloaded: 2118 file(s) [attempted 2118/8690 = 24%, 84 KB/s], Decompressed: 2109Downloaded: 2167 file(s) [attempted 2167/8690 = 24%, 118 KB/s], Decompressed: 2157Downloaded: 2215 file(s) [attempted 2215/8690 = 25%, 113 KB/s], Decompressed: 2213Downloaded: 2263 file(s) [attempted 2263/8690 = 26%, 328 KB/s], Decompressed: 2244Downloaded: 2301 file(s) [attempted 2301/8690 = 26%, 116 KB/s], Decompressed: 2292Downloaded: 2340 file(s) [attempted 2340/8690 = 26%, 2002 KB/s], Decompressed: 2321Downloaded: 2388 file(s) [attempted 2388/8690 = 27%, 81 KB/s], Decompressed: 2369Downloaded: 2427 file(s) [attempted 2427/8690 = 27%, 182 KB/s], Decompressed: 2417Downloaded: 2465 file(s) [attempted 2465/8690 = 28%, 275 KB/s], Decompressed: 2455Downloaded: 2504 file(s) [attempted 2504/8690 = 28%, 80 KB/s], Decompressed: 2484Downloaded: 2542 file(s) [attempted 2542/8690 = 29%, 101 KB/s], Decompressed: 2532Downloaded: 2590 file(s) [attempted 2590/8690 = 29%, 81 KB/s], Decompressed: 2581Downloaded: 2638 file(s) [attempted 2638/8690 = 30%, 327 KB/s], Decompressed: 2629Downloaded: 2687 file(s) [attempted 2687/8690 = 30%, 99 KB/s], Decompressed: 2667Downloaded: 2725 file(s) [attempted 2725/8690 = 31%, 205 KB/s], Decompressed: 2706Downloaded: 2764 file(s) [attempted 2764/8690 = 31%, 435 KB/s], Decompressed: 2754Downloaded: 2802 file(s) [attempted 2802/8690 = 32%, 160 KB/s], Decompressed: 2792Downloaded: 2841 file(s) [attempted 2841/8690 = 32%, 423 KB/s], Decompressed: 2831Downloaded: 2880 file(s) [attempted 2880/8690 = 33%, 221 KB/s], Decompressed: 2869Downloaded: 2908 file(s) [attempted 2908/8690 = 33%, 534 KB/s], Decompressed: 2898Downloaded: 2956 file(s) [attempted 2956/8690 = 34%, 958 KB/s], Decompressed: 2946Downloaded: 3004 file(s) [attempted 3004/8690 = 34%, 227 KB/s], Decompressed: 2995Downloaded: 3052 file(s) [attempted 3052/8690 = 35%, 1025 KB/s], Decompressed: 3043Downloaded: 3091 file(s) [attempted 3091/8690 = 35%, 611 KB/s], Decompressed: 3081Downloaded: 3129 file(s) [attempted 3129/8690 = 36%, 300 KB/s], Decompressed: 3110Downloaded: 3168 file(s) [attempted 3168/8690 = 36%, 106 KB/s], Decompressed: 3158Downloaded: 3216 file(s) [attempted 3216/8690 = 37%, 508 KB/s], Decompressed: 3206Downloaded: 3255 file(s) [attempted 3255/8690 = 37%, 144 KB/s], Decompressed: 3245Downloaded: 3303 file(s) [attempted 3303/8690 = 38%, 1769 KB/s], Decompressed: 3293Downloaded: 3351 file(s) [attempted 3351/8690 = 38%, 207 KB/s], Decompressed: 3341Downloaded: 3399 file(s) [attempted 3399/8690 = 39%, 407 KB/s], Decompressed: 3389Downloaded: 3438 file(s) [attempted 3438/8690 = 39%, 214 KB/s], Decompressed: 3418Downloaded: 3486 file(s) [attempted 3486/8690 = 40%, 382 KB/s], Decompressed: 3476Downloaded: 3524 file(s) [attempted 3524/8690 = 40%, 249 KB/s], Decompressed: 3515Downloaded: 3563 file(s) [attempted 3563/8690 = 41%, 39 KB/s], Decompressed: 3543Downloaded: 3601 file(s) [attempted 3601/8690 = 41%, 94 KB/s], Decompressed: 3592Downloaded: 3640 file(s) [attempted 3640/8690 = 41%, 127 KB/s], Decompressed: 3630Downloaded: 3688 file(s) [attempted 3688/8690 = 42%, 192 KB/s], Decompressed: 3678Downloaded: 3726 file(s) [attempted 3726/8690 = 42%, 530 KB/s], Decompressed: 3697Downloaded: 3755 file(s) [attempted 3755/8690 = 43%, 60 KB/s], Decompressed: 3746Downloaded: 3794 file(s) [attempted 3794/8690 = 43%, 762 KB/s], Decompressed: 3784Downloaded: 3842 file(s) [attempted 3842/8690 = 44%, 185 KB/s], Decompressed: 3832Downloaded: 3890 file(s) [attempted 3890/8690 = 44%, 51 KB/s], Decompressed: 3880Downloaded: 3938 file(s) [attempted 3938/8690 = 45%, 608 KB/s], Decompressed: 3929Downloaded: 3986 file(s) [attempted 3986/8690 = 45%, 504 KB/s], Decompressed: 3967Downloaded: 4025 file(s) [attempted 4025/8690 = 46%, 626 KB/s], Decompressed: 4015Downloaded: 4054 file(s) [attempted 4054/8690 = 46%, 250 KB/s], Decompressed: 4044Downloaded: 4093 file(s) [attempted 4093/8690 = 47%, 360 KB/s], Decompressed: 4073Downloaded: 4131 file(s) [attempted 4131/8690 = 47%, 70 KB/s], Decompressed: 4121Downloaded: 4160 file(s) [attempted 4160/8690 = 47%, 23 KB/s], Decompressed: 4150Downloaded: 4198 file(s) [attempted 4198/8690 = 48%, 210 KB/s], Decompressed: 4179Downloaded: 4237 file(s) [attempted 4237/8690 = 48%, 146 KB/s], Decompressed: 4227Downloaded: 4285 file(s) [attempted 4285/8690 = 49%, 224 KB/s], Decompressed: 4275Downloaded: 4333 file(s) [attempted 4333/8690 = 49%, 281 KB/s], Decompressed: 4324Downloaded: 4371 file(s) [attempted 4371/8690 = 50%, 334 KB/s], Decompressed: 4362Downloaded: 4410 file(s) [attempted 4410/8690 = 50%, 100 KB/s], Decompressed: 4400Downloaded: 4458 file(s) [attempted 4458/8690 = 51%, 205 KB/s], Decompressed: 4449Downloaded: 4506 file(s) [attempted 4506/8690 = 51%, 349 KB/s], Decompressed: 4497Downloaded: 4554 file(s) [attempted 4554/8690 = 52%, 289 KB/s], Decompressed: 4535Downloaded: 4593 file(s) [attempted 4593/8690 = 52%, 119 KB/s], Decompressed: 4583Downloaded: 4631 file(s) [attempted 4631/8690 = 53%, 122 KB/s], Decompressed: 4612Downloaded: 4670 file(s) [attempted 4670/8690 = 53%, 127 KB/s], Decompressed: 4641Downloaded: 4708 file(s) [attempted 4708/8690 = 54%, 121 KB/s], Decompressed: 4699Downloaded: 4747 file(s) [attempted 4747/8690 = 54%, 95 KB/s], Decompressed: 4728Downloaded: 4786 file(s) [attempted 4786/8690 = 55%, 63 KB/s], Decompressed: 4766Downloaded: 4814 file(s) [attempted 4814/8690 = 55%, 212 KB/s], Decompressed: 4805Downloaded: 4853 file(s) [attempted 4853/8690 = 55%, 112 KB/s], Decompressed: 4843Downloaded: 4891 file(s) [attempted 4891/8690 = 56%, 185 KB/s], Decompressed: 4882Downloaded: 4930 file(s) [attempted 4930/8690 = 56%, 669 KB/s], Decompressed: 4911Downloaded: 4968 file(s) [attempted 4968/8690 = 57%, 262 KB/s], Decompressed: 4959Downloaded: 5007 file(s) [attempted 5007/8690 = 57%, 554 KB/s], Decompressed: 4997Downloaded: 5045 file(s) [attempted 5045/8690 = 58%, 58 KB/s], Decompressed: 5036Downloaded: 5094 file(s) [attempted 5094/8690 = 58%, 1268 KB/s], Decompressed: 5084Downloaded: 5142 file(s) [attempted 5142/8690 = 59%, 142 KB/s], Decompressed: 5132Downloaded: 5190 file(s) [attempted 5190/8690 = 59%, 149 KB/s], Decompressed: 5180Downloaded: 5238 file(s) [attempted 5238/8690 = 60%, 185 KB/s], Decompressed: 5228Downloaded: 5286 file(s) [attempted 5286/8690 = 60%, 30 KB/s], Decompressed: 5277Downloaded: 5325 file(s) [attempted 5325/8690 = 61%, 103 KB/s], Decompressed: 5315Downloaded: 5363 file(s) [attempted 5363/8690 = 61%, 269 KB/s], Decompressed: 5354Downloaded: 5402 file(s) [attempted 5402/8690 = 62%, 89 KB/s], Decompressed: 5392Downloaded: 5440 file(s) [attempted 5440/8690 = 62%, 1128 KB/s], Decompressed: 5431Downloaded: 5479 file(s) [attempted 5479/8690 = 63%, 1129 KB/s], Decompressed: 5469Downloaded: 5517 file(s) [attempted 5517/8690 = 63%, 220 KB/s], Decompressed: 5498Downloaded: 5565 file(s) [attempted 5565/8690 = 64%, 286 KB/s], Decompressed: 5537Downloaded: 5614 file(s) [attempted 5614/8690 = 64%, 804 KB/s], Decompressed: 5594Downloaded: 5652 file(s) [attempted 5652/8690 = 65%, 110 KB/s], Decompressed: 5623Downloaded: 5681 file(s) [attempted 5681/8690 = 65%, 442 KB/s], Decompressed: 5662Downloaded: 5720 file(s) [attempted 5720/8690 = 65%, 325 KB/s], Decompressed: 5710Downloaded: 5768 file(s) [attempted 5768/8690 = 66%, 77 KB/s], Decompressed: 5748Downloaded: 5806 file(s) [attempted 5806/8690 = 66%, 221 KB/s], Decompressed: 5797Downloaded: 5845 file(s) [attempted 5845/8690 = 67%, 698 KB/s], Decompressed: 5825Downloaded: 5883 file(s) [attempted 5883/8690 = 67%, 56 KB/s], Decompressed: 5874Downloaded: 5931 file(s) [attempted 5931/8690 = 68%, 289 KB/s], Decompressed: 5922Downloaded: 5970 file(s) [attempted 5970/8690 = 68%, 298 KB/s], Decompressed: 5960Downloaded: 6008 file(s) [attempted 6008/8690 = 69%, 41 KB/s], Decompressed: 5999Downloaded: 6047 file(s) [attempted 6047/8690 = 69%, 228 KB/s], Decompressed: 6037Downloaded: 6085 file(s) [attempted 6085/8690 = 70%, 107 KB/s], Decompressed: 6076Downloaded: 6124 file(s) [attempted 6124/8690 = 70%, 134 KB/s], Decompressed: 6105Downloaded: 6162 file(s) [attempted 6162/8690 = 70%, 560 KB/s], Decompressed: 6153Downloaded: 6201 file(s) [attempted 6201/8690 = 71%, 212 KB/s], Decompressed: 6191Downloaded: 6249 file(s) [attempted 6249/8690 = 71%, 103 KB/s], Decompressed: 6239Downloaded: 6289 file(s) [attempted 6289/8690 = 72%, 299 KB/s], Decompressed: 6278Downloaded: 6326 file(s) [attempted 6326/8690 = 72%, 42 KB/s], Decompressed: 6316Downloaded: 6365 file(s) [attempted 6365/8690 = 73%, 203 KB/s], Decompressed: 6355Downloaded: 6413 file(s) [attempted 6413/8690 = 73%, 231 KB/s], Decompressed: 6403Downloaded: 6451 file(s) [attempted 6451/8690 = 74%, 225 KB/s], Decompressed: 6432Downloaded: 6480 file(s) [attempted 6480/8690 = 74%, 40 KB/s], Decompressed: 6471Downloaded: 6519 file(s) [attempted 6519/8690 = 75%, 43 KB/s], Decompressed: 6499Downloaded: 6557 file(s) [attempted 6557/8690 = 75%, 86 KB/s], Decompressed: 6548Downloaded: 6605 file(s) [attempted 6605/8690 = 76%, 82 KB/s], Decompressed: 6586Downloaded: 6634 file(s) [attempted 6634/8690 = 76%, 225 KB/s], Decompressed: 6625Downloaded: 6682 file(s) [attempted 6682/8690 = 76%, 1142 KB/s], Decompressed: 6663Downloaded: 6730 file(s) [attempted 6730/8690 = 77%, 1370 KB/s], Decompressed: 6721Downloaded: 6779 file(s) [attempted 6779/8690 = 78%, 129 KB/s], Decompressed: 6769Downloaded: 6827 file(s) [attempted 6827/8690 = 78%, 341 KB/s], Decompressed: 6807Downloaded: 6875 file(s) [attempted 6875/8690 = 79%, 149 KB/s], Decompressed: 6865Downloaded: 6923 file(s) [attempted 6923/8690 = 79%, 30 KB/s], Decompressed: 6904Downloaded: 6971 file(s) [attempted 6971/8690 = 80%, 50 KB/s], Decompressed: 6962Downloaded: 7010 file(s) [attempted 7010/8690 = 80%, 45 KB/s], Decompressed: 7000Downloaded: 7048 file(s) [attempted 7048/8690 = 81%, 103 KB/s], Decompressed: 7029Downloaded: 7087 file(s) [attempted 7087/8690 = 81%, 278 KB/s], Decompressed: 7077Downloaded: 7135 file(s) [attempted 7135/8690 = 82%, 243 KB/s], Decompressed: 7125Downloaded: 7183 file(s) [attempted 7183/8690 = 82%, 831 KB/s], Decompressed: 7173Downloaded: 7222 file(s) [attempted 7222/8690 = 83%, 656 KB/s], Decompressed: 7212Downloaded: 7260 file(s) [attempted 7260/8690 = 83%, 241 KB/s], Decompressed: 7250Downloaded: 7308 file(s) [attempted 7308/8690 = 84%, 632 KB/s], Decompressed: 7307Downloaded: 7356 file(s) [attempted 7356/8690 = 84%, 218 KB/s], Decompressed: 7337Downloaded: 7395 file(s) [attempted 7395/8690 = 85%, 87 KB/s], Decompressed: 7385Downloaded: 7433 file(s) [attempted 7433/8690 = 85%, 805 KB/s], Decompressed: 7424Downloaded: 7472 file(s) [attempted 7472/8690 = 85%, 839 KB/s], Decompressed: 7462Downloaded: 7510 file(s) [attempted 7510/8690 = 86%, 35 KB/s], Decompressed: 7501Downloaded: 7549 file(s) [attempted 7549/8690 = 86%, 46 KB/s], Decompressed: 7530Downloaded: 7587 file(s) [attempted 7587/8690 = 87%, 449 KB/s], Decompressed: 7578Downloaded: 7626 file(s) [attempted 7626/8690 = 87%, 586 KB/s], Decompressed: 7616Downloaded: 7664 file(s) [attempted 7664/8690 = 88%, 935 KB/s], Decompressed: 7645Downloaded: 7703 file(s) [attempted 7703/8690 = 88%, 156 KB/s], Decompressed: 7684Downloaded: 7732 file(s) [attempted 7732/8690 = 88%, 166 KB/s], Decompressed: 7722Downloaded: 7780 file(s) [attempted 7780/8690 = 89%, 65 KB/s], Decompressed: 7770Downloaded: 7818 file(s) [attempted 7818/8690 = 89%, 184 KB/s], Decompressed: 7809Downloaded: 7857 file(s) [attempted 7857/8690 = 90%, 379 KB/s], Decompressed: 7847Downloaded: 7896 file(s) [attempted 7896/8690 = 90%, 278 KB/s], Decompressed: 7886Downloaded: 7934 file(s) [attempted 7934/8690 = 91%, 287 KB/s], Decompressed: 7915Downloaded: 7971 file(s) [attempted 7971/8690 = 91%, 268 KB/s], Decompressed: 7953Downloaded: 8011 file(s) [attempted 8011/8690 = 92%, 165 KB/s], Decompressed: 8001Downloaded: 8050 file(s) [attempted 8050/8690 = 92%, 441 KB/s], Decompressed: 8040Downloaded: 8088 file(s) [attempted 8088/8690 = 93%, 364 KB/s], Decompressed: 8078Downloaded: 8136 file(s) [attempted 8136/8690 = 93%, 732 KB/s], Decompressed: 8127Downloaded: 8175 file(s) [attempted 8175/8690 = 94%, 115 KB/s], Decompressed: 8165Downloaded: 8213 file(s) [attempted 8213/8690 = 94%, 1952 KB/s], Decompressed: 8194Downloaded: 8252 file(s) [attempted 8252/8690 = 94%, 432 KB/s], Decompressed: 8243Downloaded: 8290 file(s) [attempted 8290/8690 = 95%, 283 KB/s], Decompressed: 8271Downloaded: 8329 file(s) [attempted 8329/8690 = 95%, 149 KB/s], Decompressed: 8319Downloaded: 8377 file(s) [attempted 8377/8690 = 96%, 119 KB/s], Decompressed: 8367Downloaded: 8425 file(s) [attempted 8425/8690 = 96%, 241 KB/s], Decompressed: 8415Downloaded: 8466 file(s) [attempted 8466/8690 = 97%, 227 KB/s], Decompressed: 8454Downloaded: 8502 file(s) [attempted 8502/8690 = 97%, 244 KB/s], Decompressed: 8483Downloaded: 8531 file(s) [attempted 8531/8690 = 98%, 349 KB/s], Decompressed: 8521Downloaded: 8579 file(s) [attempted 8579/8690 = 98%, 399 KB/s], Decompressed: 8569Downloaded: 8627 file(s) [attempted 8627/8690 = 99%, 127 KB/s], Decompressed: 8608Downloaded: 8666 file(s) [attempted 8666/8690 = 99%, 325 KB/s], Decompressed: 8637Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 325 KB/s], Decompressed: 8675
+Decompressed 8690 file(s)
+Already decompressed 8690 file(s)
+== 4. pinned dependencies ==
+statements_12_07     cf33598912f22fb27710f3dc09dba2623aa1c0af = manifest
+formal_conjectures   599cfdfc8758de33186b134b3da34563305b7e9c = manifest
+mathlib              0df444a360eaa60ab8c11dca51a86af692955474 = manifest
+plausible            b7eb3304aeae834b12dda98993a37f6a41f6f0bb = manifest
+LeanSearchClient     5f4d51b81cbd3f6b32b156bfad9056621a040404 = manifest
+importGraph          16f02aa7642864af59f1ff0e384a015994db9118 = manifest
+proofwidgets         4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 = manifest
+aesop                3448c0bcc5ce01b2d1546e483ec3620e32df3d0e = manifest
+Qq                   92c15be17b7caf78c2ad767ec40f89052d908d81 = manifest
+batteries            4488d40d070b9700d4d5a6aa342f0d40c31b2a2d = manifest
+Cli                  6130a47896ce867c6a4a55373441e59e565bad0f = manifest
+Statements/AbcInequalityRationals.lean sha256 3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af blob d8cda33add567d0deb86d966a8572eb39fe2c4db unmodified
+Statements/FueterPolyaExplicit.lean sha256 86a32ddbafe5c734f6c135d3c512ee8f8b90f5101b6bbc52ee867118e7df6849 blob 96b2a1b36c424131716ec4b043b78e5b6735cccc unmodified
+pinned dependencies: all at the commits of lake-manifest.json, statement files unmodified
+== 5. build of the default target (lake build) ==
+✔ [8706/8714] Built Decode.Hypotheses (4.4s)
+✔ [8707/8714] Built Decode.Height (4.9s)
+✔ [8708/8714] Built Decode.Sharp (4.2s)
+✔ [8709/8714] Built Decode.SharpReal (3.9s)
+✔ [8710/8714] Built Decode.Decoding (4.2s)
+✔ [8711/8714] Built Decode.Tail (3.6s)
+ℹ [8712/8714] Built Decode.Audit (3.3s)
+info: Decode/Audit.lean:17:0: 'Decode007.naturalRadical_dvd_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:18:0: 'Decode007.naturalRadical_le_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:19:0: 'Decode007.abc2_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:20:0: 'Decode007.one_le_tower_succ' depends on axioms: [propext]
+info: Decode/Audit.lean:21:0: 'Decode007.one_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:22:0: 'Decode007.abc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:23:0: 'Decode007.gcd3_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:24:0: 'Decode007.no_pow_eq_three_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:25:0: 'Decode007.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:26:0: 'Decode007.prod_dvd_pow' depends on axioms: [propext, Quot.sound]
+info: Decode/Audit.lean:27:0: 'Decode007.main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:28:0: 'Decode007.height_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:29:0: 'Decode007.height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:30:0: 'Decode007.height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:31:0: 'Decode007.abcPow_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:32:0: 'Decode007.one_le_tower3' depends on axioms: [propext]
+info: Decode/Audit.lean:33:0: 'Decode007.abcPow_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:34:0: 'Decode007.prodA' depends on axioms: [propext, Quot.sound]
+info: Decode/Audit.lean:35:0: 'Decode007.prodB' depends on axioms: [propext, Quot.sound]
+info: Decode/Audit.lean:36:0: 'Decode007.sharp_nat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:37:0: 'Decode007.sharp_main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:38:0: 'Decode007.degenerate_Mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:39:0: 'Decode007.deg_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:40:0: 'Decode007.sharp_bound_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:41:0: 'Decode007.sharp_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:42:0: 'Decode007.nine_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:43:0: 'Decode007.four_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:44:0: 'Decode007.sharp_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:45:0: 'Decode007.sharp_height_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:46:0: 'Decode007.height_bound_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:47:0: 'Decode007.height_bound_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:48:0: 'Decode007.rat_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:49:0: 'Decode007.sharp_height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:50:0: 'Decode007.sharp_height_bound_all_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:51:0: 'Decode007.height_bound_nine_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:52:0: 'Decode007.height_bound_ge_four_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:53:0: 'Decode007.sharp_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:54:0: 'Decode007.sharp_height_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:55:0: 'Decode007.sharp_height_bound_cancelled_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:56:0: 'Decode007.rpow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:57:0: 'Decode007.real_form_of_nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:58:0: 'Decode007.sharp_height_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:59:0: 'Decode007.sharp_height_bound_real_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:60:0: 'Decode007.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:61:0: 'Decode007.exists_primitive_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:62:0: 'Decode007.preimage_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:63:0: 'Decode007.image_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:64:0: 'Decode007.lt_two_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:65:0: 'Decode007.le_iterate_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:66:0: 'Decode007.seven_le_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:67:0: 'Decode007.preimage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:68:0: 'Decode007.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:69:0: 'Decode007.preimage_in_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:70:0: 'Decode007.image_iff_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:71:0: 'Decode007.small_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:72:0: 'Decode007.image_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:73:0: 'Decode007.odd_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:74:0: 'Decode007.even_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:75:0: 'Decode007.image_odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:76:0: 'Decode007.image_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:77:0: 'Decode007.tower_succ'' depends on axioms: [propext]
+info: Decode/Audit.lean:78:0: 'Decode007.searchBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:79:0: 'Decode007.image_odd_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:80:0: 'Decode007.image_even_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:81:0: 'Decode007.preimage_unique_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:82:0: 'Decode007.preimage_unique_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:83:0: 'Decode007.preimage_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:86:0: def Decode007.HypA : Prop :=
+Decode007.Hyp.AbcInequality
+info: Decode/Audit.lean:87:0: def Decode007.HypI : Prop :=
+Decode007.Hyp.InjectiveFrom 421
+info: Decode/Audit.lean:88:0: def Decode007.Hyp.AbcInequality : Prop :=
+∀ (n : ℕ), Decode007.Hyp.NaturalInequalityAt (1 / (↑n + 1)) ↑(Decode007.Hyp.tower 3 (12 * n + 90))
+info: Decode/Audit.lean:89:0: def Decode007.Hyp.NaturalInequalityAt : ℝ → ℝ → Prop :=
+fun ε K =>
+  ∀ (a b c : ℕ),
+    0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(Decode007.Hyp.naturalRadical (a * b * c)) ^ (1 + ε)
+info: Decode/Audit.lean:90:0: def Decode007.Hyp.naturalRadical : ℕ → ℕ :=
+fun m => ∏ p ∈ m.primeFactors, p
+info: Decode/Audit.lean:91:0: def Decode007.Hyp.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x Decode007.Hyp.tower._f x_1
+info: Decode/Audit.lean:92:0: def Decode007.Hyp.InjectiveFrom : ℕ → Prop :=
+fun z => ∀ (n : ℕ), Odd n → (fun x => 2 ^ x)^[6] z ≤ n → Function.Injective fun p => p.1 ^ n + 3 * p.2 ^ n
+info: Decode/Audit.lean:93:0: def Decode007.Abc2 : ℝ → Prop :=
+fun K =>
+  ∀ (a b c : ℕ), 0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(Decode007.Hyp.naturalRadical (a * b * c)) ^ 2
+info: Decode/Audit.lean:94:0: def Decode007.AbcPow : ℕ → ℕ → Prop :=
+fun j K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b → a.Coprime b → a + b = c → c ^ (j + 1) ≤ K ^ (j + 1) * Decode007.Hyp.naturalRadical (a * b * c) ^ (j + 2)
+info: Decode/Audit.lean:95:0: def Decode007.searchBound : ℚ → ℕ :=
+fun z => 9 * Decode007.Hyp.tower 3 90 * max z.num.natAbs z.den ^ 2
+info: Decode/Audit.lean:96:0: def Decode007.searchBound4 : ℚ → ℕ :=
+fun z => 243 * Decode007.Hyp.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+info: Decode/Audit.lean:99:0: Decode007.height_bound_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                      27 * ↑(Decode007.Hyp.tower 3 90) * ↑(max z.num.natAbs z.den) ^ 6
+info: Decode/Audit.lean:100:0: Decode007.height_bound_of_abc : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                  27 * ↑(Decode007.Hyp.tower 3 90) * ↑(max u.natAbs v.natAbs) ^ 6
+info: Decode/Audit.lean:101:0: @Decode007.height_bound_int : ∀ {K : ℝ},
+  Decode007.Abc2 K →
+    1 ≤ K →
+      ∀ {n : ℕ},
+        6 ≤ n →
+          ∀ {a b q u v : ℤ},
+            0 < q →
+              0 < v →
+                (↑(a.gcd b)).gcd q = 1 →
+                  v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤ 27 * K * ↑(max u.natAbs v.natAbs) ^ 6
+info: Decode/Audit.lean:102:0: Decode007.abcPow_of_statement : Decode007.HypA → ∀ (j : ℕ), Decode007.AbcPow j (Decode007.Hyp.tower 3 (12 * j + 90))
+info: Decode/Audit.lean:103:0: Decode007.sharp_height_bound : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                    3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) *
+                        (u.natAbs * max u.natAbs v.natAbs ^ (j + 1)) *
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:104:0: Decode007.sharp_height_bound_all : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                  3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max u.natAbs v.natAbs ^ (j + 2) *
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:105:0: Decode007.sharp_height_bound_cancelled : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                  3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max u.natAbs v.natAbs ^ (j + 2)
+info: Decode/Audit.lean:106:0: Decode007.height_bound_nine : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                  9 * Decode007.Hyp.tower 3 90 * max u.natAbs v.natAbs ^ 2
+info: Decode/Audit.lean:107:0: Decode007.height_bound_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                  243 * Decode007.Hyp.tower 3 126 ^ 4 * max u.natAbs v.natAbs ^ 5
+info: Decode/Audit.lean:108:0: Decode007.sharp_height_bound_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                        3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) *
+                            (z.num.natAbs * max z.num.natAbs z.den ^ (j + 1)) *
+                          max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:109:0: Decode007.sharp_height_bound_all_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                      3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max z.num.natAbs z.den ^ (j + 2) *
+                        max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:110:0: Decode007.sharp_height_bound_cancelled_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                      3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max z.num.natAbs z.den ^ (j + 2)
+info: Decode/Audit.lean:111:0: Decode007.height_bound_nine_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                      9 * Decode007.Hyp.tower 3 90 * max z.num.natAbs z.den ^ 2
+info: Decode/Audit.lean:112:0: Decode007.height_bound_ge_four_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                      243 * Decode007.Hyp.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+info: Decode/Audit.lean:113:0: Decode007.sharp_height_bound_real : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                    3 ^ (1 + 1 / (↑j + 1)) * ↑(Decode007.Hyp.tower 3 (12 * j + 90)) * ↑u.natAbs ^ (1 / (↑j + 1)) *
+                        ↑(max u.natAbs v.natAbs) *
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+info: Decode/Audit.lean:114:0: Decode007.sharp_height_bound_real_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                        3 ^ (1 + 1 / (↑j + 1)) * ↑(Decode007.Hyp.tower 3 (12 * j + 90)) *
+                              ↑z.num.natAbs ^ (1 / (↑j + 1)) *
+                            ↑(max z.num.natAbs z.den) *
+                          ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+info: Decode/Audit.lean:115:0: Decode007.exists_primitive_rep : ∀ (x y : ℚ), ∃ a b q, 0 < q ∧ x = ↑a / ↑q ∧ y = ↑b / ↑q ∧ (↑(a.gcd b)).gcd q = 1
+info: Decode/Audit.lean:116:0: Decode007.preimage_in_box : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧ max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤ Decode007.searchBound z
+info: Decode/Audit.lean:117:0: Decode007.image_iff_box : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+info: Decode/Audit.lean:118:0: Decode007.preimage_unique : Decode007.HypI →
+  ∀ {n : ℕ},
+    Odd n →
+      (fun x => 2 ^ x)^[6] 421 ≤ n →
+        ∀ {z x y x' y' : ℚ}, x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: Decode/Audit.lean:119:0: Decode007.decode : Decode007.HypA →
+  Decode007.HypI →
+    ∀ {n : ℕ},
+      Odd n →
+        (fun x => 2 ^ x)^[6] 421 ≤ n →
+          ∀ (z : ℚ),
+            (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+              ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                  ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                    (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z ∧
+                      ∀ (x y : ℚ), x ^ n + 3 * y ^ n = z → x = ↑a / ↑q ∧ y = ↑b / ↑q
+info: Decode/Audit.lean:120:0: Decode007.preimage_in_box_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤ Decode007.searchBound4 z
+info: Decode/Audit.lean:121:0: Decode007.image_iff_box_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+info: Decode/Audit.lean:122:0: Decode007.small_preimage : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∃ s t, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = ↑s ∧ y = ↑t
+info: Decode/Audit.lean:123:0: Decode007.image_odd_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+info: Decode/Audit.lean:124:0: Decode007.image_even_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Even n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+info: Decode/Audit.lean:125:0: Decode007.image_odd_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+info: Decode/Audit.lean:126:0: Decode007.image_even_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Even n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+info: Decode/Audit.lean:127:0: Decode007.preimage_unique_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: Decode/Audit.lean:128:0: Decode007.preimage_unique_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: Decode/Audit.lean:129:0: Decode007.preimage_lt_two_pow : Decode007.HypA →
+  ∀ {n L lam : ℕ} (x y z : ℚ),
+    x ^ n + 3 * y ^ n = z →
+      max z.num.natAbs z.den < 2 ^ L →
+        4 + Decode007.Hyp.tower 2 90 + 2 * L ≤ (n - 6) * lam →
+          ∀ (a b q : ℤ),
+            0 < q → x = ↑a / ↑q → y = ↑b / ↑q → (↑(a.gcd b)).gcd q = 1 → max a.natAbs (max b.natAbs q.natAbs) < 2 ^ lam
+✔ [8713/8714] Built Decode (3.2s)
+Build completed successfully (8714 jobs).
+build log check (lake build): build completed; no line mentions sorry or an error
+== 6. axiom report of the library Decode (Decode/Audit.lean) ==
+'Decode007.naturalRadical_dvd_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.naturalRadical_le_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.abc2_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.one_le_tower_succ' depends on axioms: [propext]
+'Decode007.one_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.abc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.gcd3_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.no_pow_eq_three_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.prod_dvd_pow' depends on axioms: [propext, Quot.sound]
+'Decode007.main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.abcPow_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.one_le_tower3' depends on axioms: [propext]
+'Decode007.abcPow_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.prodA' depends on axioms: [propext, Quot.sound]
+'Decode007.prodB' depends on axioms: [propext, Quot.sound]
+'Decode007.sharp_nat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.degenerate_Mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.deg_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_bound_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.nine_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.four_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.rat_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_all_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_nine_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.height_bound_ge_four_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_cancelled_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.rpow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.real_form_of_nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.sharp_height_bound_real_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.exists_primitive_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.lt_two_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.le_iterate_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.seven_le_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_in_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_iff_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.small_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.odd_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.even_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.tower_succ'' depends on axioms: [propext]
+'Decode007.searchBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_odd_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.image_even_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_unique_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_unique_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.preimage_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Decode007.HypA : Prop :=
+Decode007.Hyp.AbcInequality
+def Decode007.HypI : Prop :=
+Decode007.Hyp.InjectiveFrom 421
+def Decode007.Hyp.AbcInequality : Prop :=
+∀ (n : ℕ), Decode007.Hyp.NaturalInequalityAt (1 / (↑n + 1)) ↑(Decode007.Hyp.tower 3 (12 * n + 90))
+def Decode007.Hyp.NaturalInequalityAt : ℝ → ℝ → Prop :=
+fun ε K =>
+  ∀ (a b c : ℕ),
+    0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(Decode007.Hyp.naturalRadical (a * b * c)) ^ (1 + ε)
+def Decode007.Hyp.naturalRadical : ℕ → ℕ :=
+fun m => ∏ p ∈ m.primeFactors, p
+def Decode007.Hyp.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x Decode007.Hyp.tower._f x_1
+def Decode007.Hyp.InjectiveFrom : ℕ → Prop :=
+fun z => ∀ (n : ℕ), Odd n → (fun x => 2 ^ x)^[6] z ≤ n → Function.Injective fun p => p.1 ^ n + 3 * p.2 ^ n
+def Decode007.Abc2 : ℝ → Prop :=
+fun K =>
+  ∀ (a b c : ℕ), 0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(Decode007.Hyp.naturalRadical (a * b * c)) ^ 2
+def Decode007.AbcPow : ℕ → ℕ → Prop :=
+fun j K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b → a.Coprime b → a + b = c → c ^ (j + 1) ≤ K ^ (j + 1) * Decode007.Hyp.naturalRadical (a * b * c) ^ (j + 2)
+def Decode007.searchBound : ℚ → ℕ :=
+fun z => 9 * Decode007.Hyp.tower 3 90 * max z.num.natAbs z.den ^ 2
+def Decode007.searchBound4 : ℚ → ℕ :=
+fun z => 243 * Decode007.Hyp.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+Decode007.height_bound_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                      27 * ↑(Decode007.Hyp.tower 3 90) * ↑(max z.num.natAbs z.den) ^ 6
+Decode007.height_bound_of_abc : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                  27 * ↑(Decode007.Hyp.tower 3 90) * ↑(max u.natAbs v.natAbs) ^ 6
+@Decode007.height_bound_int : ∀ {K : ℝ},
+  Decode007.Abc2 K →
+    1 ≤ K →
+      ∀ {n : ℕ},
+        6 ≤ n →
+          ∀ {a b q u v : ℤ},
+            0 < q →
+              0 < v →
+                (↑(a.gcd b)).gcd q = 1 →
+                  v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤ 27 * K * ↑(max u.natAbs v.natAbs) ^ 6
+Decode007.abcPow_of_statement : Decode007.HypA → ∀ (j : ℕ), Decode007.AbcPow j (Decode007.Hyp.tower 3 (12 * j + 90))
+Decode007.sharp_height_bound : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                    3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) *
+                        (u.natAbs * max u.natAbs v.natAbs ^ (j + 1)) *
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_all : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                  3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max u.natAbs v.natAbs ^ (j + 2) *
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_cancelled : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                  3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max u.natAbs v.natAbs ^ (j + 2)
+Decode007.height_bound_nine : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                  9 * Decode007.Hyp.tower 3 90 * max u.natAbs v.natAbs ^ 2
+Decode007.height_bound_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                  243 * Decode007.Hyp.tower 3 126 ^ 4 * max u.natAbs v.natAbs ^ 5
+Decode007.sharp_height_bound_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                        3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) *
+                            (z.num.natAbs * max z.num.natAbs z.den ^ (j + 1)) *
+                          max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_all_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                      3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max z.num.natAbs z.den ^ (j + 2) *
+                        max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.sharp_height_bound_cancelled_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                      3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max z.num.natAbs z.den ^ (j + 2)
+Decode007.height_bound_nine_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                      9 * Decode007.Hyp.tower 3 90 * max z.num.natAbs z.den ^ 2
+Decode007.height_bound_ge_four_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                      243 * Decode007.Hyp.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+Decode007.sharp_height_bound_real : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                    3 ^ (1 + 1 / (↑j + 1)) * ↑(Decode007.Hyp.tower 3 (12 * j + 90)) * ↑u.natAbs ^ (1 / (↑j + 1)) *
+                        ↑(max u.natAbs v.natAbs) *
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+Decode007.sharp_height_bound_real_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                        3 ^ (1 + 1 / (↑j + 1)) * ↑(Decode007.Hyp.tower 3 (12 * j + 90)) *
+                              ↑z.num.natAbs ^ (1 / (↑j + 1)) *
+                            ↑(max z.num.natAbs z.den) *
+                          ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+Decode007.exists_primitive_rep : ∀ (x y : ℚ), ∃ a b q, 0 < q ∧ x = ↑a / ↑q ∧ y = ↑b / ↑q ∧ (↑(a.gcd b)).gcd q = 1
+Decode007.preimage_in_box : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧ max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤ Decode007.searchBound z
+Decode007.image_iff_box : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+Decode007.preimage_unique : Decode007.HypI →
+  ∀ {n : ℕ},
+    Odd n →
+      (fun x => 2 ^ x)^[6] 421 ≤ n →
+        ∀ {z x y x' y' : ℚ}, x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.decode : Decode007.HypA →
+  Decode007.HypI →
+    ∀ {n : ℕ},
+      Odd n →
+        (fun x => 2 ^ x)^[6] 421 ≤ n →
+          ∀ (z : ℚ),
+            (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+              ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                  ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                    (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z ∧
+                      ∀ (x y : ℚ), x ^ n + 3 * y ^ n = z → x = ↑a / ↑q ∧ y = ↑b / ↑q
+Decode007.preimage_in_box_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤ Decode007.searchBound4 z
+Decode007.image_iff_box_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+Decode007.small_preimage : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∃ s t, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = ↑s ∧ y = ↑t
+Decode007.image_odd_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+Decode007.image_even_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Even n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+Decode007.image_odd_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+Decode007.image_even_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Even n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+Decode007.preimage_unique_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.preimage_unique_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.preimage_lt_two_pow : Decode007.HypA →
+  ∀ {n L lam : ℕ} (x y z : ℚ),
+    x ^ n + 3 * y ^ n = z →
+      max z.num.natAbs z.den < 2 ^ L →
+        4 + Decode007.Hyp.tower 2 90 + 2 * L ≤ (n - 6) * lam →
+          ∀ (a b q : ℤ),
+            0 < q → x = ↑a / ↑q → y = ↑b / ↑q → (↑(a.gcd b)).gcd q = 1 → max a.natAbs (max b.natAbs q.natAbs) < 2 ^ lam
+axiom check (Decode007): 67 theorem(s) in the sources, 67 in the report, all within [propext, Classical.choice, Quot.sound]
+== 7. build of the bridge (lake build DecodeUpstream) ==
+ℹ [8713/8720] Replayed Decode.Audit
+info: Decode/Audit.lean:17:0: 'Decode007.naturalRadical_dvd_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:18:0: 'Decode007.naturalRadical_le_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:19:0: 'Decode007.abc2_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:20:0: 'Decode007.one_le_tower_succ' depends on axioms: [propext]
+info: Decode/Audit.lean:21:0: 'Decode007.one_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:22:0: 'Decode007.abc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:23:0: 'Decode007.gcd3_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:24:0: 'Decode007.no_pow_eq_three_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:25:0: 'Decode007.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:26:0: 'Decode007.prod_dvd_pow' depends on axioms: [propext, Quot.sound]
+info: Decode/Audit.lean:27:0: 'Decode007.main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:28:0: 'Decode007.height_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:29:0: 'Decode007.height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:30:0: 'Decode007.height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:31:0: 'Decode007.abcPow_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:32:0: 'Decode007.one_le_tower3' depends on axioms: [propext]
+info: Decode/Audit.lean:33:0: 'Decode007.abcPow_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:34:0: 'Decode007.prodA' depends on axioms: [propext, Quot.sound]
+info: Decode/Audit.lean:35:0: 'Decode007.prodB' depends on axioms: [propext, Quot.sound]
+info: Decode/Audit.lean:36:0: 'Decode007.sharp_nat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:37:0: 'Decode007.sharp_main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:38:0: 'Decode007.degenerate_Mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:39:0: 'Decode007.deg_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:40:0: 'Decode007.sharp_bound_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:41:0: 'Decode007.sharp_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:42:0: 'Decode007.nine_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:43:0: 'Decode007.four_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:44:0: 'Decode007.sharp_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:45:0: 'Decode007.sharp_height_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:46:0: 'Decode007.height_bound_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:47:0: 'Decode007.height_bound_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:48:0: 'Decode007.rat_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:49:0: 'Decode007.sharp_height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:50:0: 'Decode007.sharp_height_bound_all_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:51:0: 'Decode007.height_bound_nine_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:52:0: 'Decode007.height_bound_ge_four_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:53:0: 'Decode007.sharp_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:54:0: 'Decode007.sharp_height_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:55:0: 'Decode007.sharp_height_bound_cancelled_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:56:0: 'Decode007.rpow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:57:0: 'Decode007.real_form_of_nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:58:0: 'Decode007.sharp_height_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:59:0: 'Decode007.sharp_height_bound_real_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:60:0: 'Decode007.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:61:0: 'Decode007.exists_primitive_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:62:0: 'Decode007.preimage_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:63:0: 'Decode007.image_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:64:0: 'Decode007.lt_two_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:65:0: 'Decode007.le_iterate_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:66:0: 'Decode007.seven_le_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:67:0: 'Decode007.preimage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:68:0: 'Decode007.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:69:0: 'Decode007.preimage_in_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:70:0: 'Decode007.image_iff_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:71:0: 'Decode007.small_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:72:0: 'Decode007.image_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:73:0: 'Decode007.odd_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:74:0: 'Decode007.even_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:75:0: 'Decode007.image_odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:76:0: 'Decode007.image_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:77:0: 'Decode007.tower_succ'' depends on axioms: [propext]
+info: Decode/Audit.lean:78:0: 'Decode007.searchBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:79:0: 'Decode007.image_odd_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:80:0: 'Decode007.image_even_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:81:0: 'Decode007.preimage_unique_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:82:0: 'Decode007.preimage_unique_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:83:0: 'Decode007.preimage_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Decode/Audit.lean:86:0: def Decode007.HypA : Prop :=
+Decode007.Hyp.AbcInequality
+info: Decode/Audit.lean:87:0: def Decode007.HypI : Prop :=
+Decode007.Hyp.InjectiveFrom 421
+info: Decode/Audit.lean:88:0: def Decode007.Hyp.AbcInequality : Prop :=
+∀ (n : ℕ), Decode007.Hyp.NaturalInequalityAt (1 / (↑n + 1)) ↑(Decode007.Hyp.tower 3 (12 * n + 90))
+info: Decode/Audit.lean:89:0: def Decode007.Hyp.NaturalInequalityAt : ℝ → ℝ → Prop :=
+fun ε K =>
+  ∀ (a b c : ℕ),
+    0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(Decode007.Hyp.naturalRadical (a * b * c)) ^ (1 + ε)
+info: Decode/Audit.lean:90:0: def Decode007.Hyp.naturalRadical : ℕ → ℕ :=
+fun m => ∏ p ∈ m.primeFactors, p
+info: Decode/Audit.lean:91:0: def Decode007.Hyp.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x Decode007.Hyp.tower._f x_1
+info: Decode/Audit.lean:92:0: def Decode007.Hyp.InjectiveFrom : ℕ → Prop :=
+fun z => ∀ (n : ℕ), Odd n → (fun x => 2 ^ x)^[6] z ≤ n → Function.Injective fun p => p.1 ^ n + 3 * p.2 ^ n
+info: Decode/Audit.lean:93:0: def Decode007.Abc2 : ℝ → Prop :=
+fun K =>
+  ∀ (a b c : ℕ), 0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(Decode007.Hyp.naturalRadical (a * b * c)) ^ 2
+info: Decode/Audit.lean:94:0: def Decode007.AbcPow : ℕ → ℕ → Prop :=
+fun j K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b → a.Coprime b → a + b = c → c ^ (j + 1) ≤ K ^ (j + 1) * Decode007.Hyp.naturalRadical (a * b * c) ^ (j + 2)
+info: Decode/Audit.lean:95:0: def Decode007.searchBound : ℚ → ℕ :=
+fun z => 9 * Decode007.Hyp.tower 3 90 * max z.num.natAbs z.den ^ 2
+info: Decode/Audit.lean:96:0: def Decode007.searchBound4 : ℚ → ℕ :=
+fun z => 243 * Decode007.Hyp.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+info: Decode/Audit.lean:99:0: Decode007.height_bound_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                      27 * ↑(Decode007.Hyp.tower 3 90) * ↑(max z.num.natAbs z.den) ^ 6
+info: Decode/Audit.lean:100:0: Decode007.height_bound_of_abc : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                  27 * ↑(Decode007.Hyp.tower 3 90) * ↑(max u.natAbs v.natAbs) ^ 6
+info: Decode/Audit.lean:101:0: @Decode007.height_bound_int : ∀ {K : ℝ},
+  Decode007.Abc2 K →
+    1 ≤ K →
+      ∀ {n : ℕ},
+        6 ≤ n →
+          ∀ {a b q u v : ℤ},
+            0 < q →
+              0 < v →
+                (↑(a.gcd b)).gcd q = 1 →
+                  v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤ 27 * K * ↑(max u.natAbs v.natAbs) ^ 6
+info: Decode/Audit.lean:102:0: Decode007.abcPow_of_statement : Decode007.HypA → ∀ (j : ℕ), Decode007.AbcPow j (Decode007.Hyp.tower 3 (12 * j + 90))
+info: Decode/Audit.lean:103:0: Decode007.sharp_height_bound : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                    3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) *
+                        (u.natAbs * max u.natAbs v.natAbs ^ (j + 1)) *
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:104:0: Decode007.sharp_height_bound_all : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                  3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max u.natAbs v.natAbs ^ (j + 2) *
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:105:0: Decode007.sharp_height_bound_cancelled : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                  3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max u.natAbs v.natAbs ^ (j + 2)
+info: Decode/Audit.lean:106:0: Decode007.height_bound_nine : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                  9 * Decode007.Hyp.tower 3 90 * max u.natAbs v.natAbs ^ 2
+info: Decode/Audit.lean:107:0: Decode007.height_bound_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                  243 * Decode007.Hyp.tower 3 126 ^ 4 * max u.natAbs v.natAbs ^ 5
+info: Decode/Audit.lean:108:0: Decode007.sharp_height_bound_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                        3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) *
+                            (z.num.natAbs * max z.num.natAbs z.den ^ (j + 1)) *
+                          max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:109:0: Decode007.sharp_height_bound_all_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                      3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max z.num.natAbs z.den ^ (j + 2) *
+                        max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: Decode/Audit.lean:110:0: Decode007.sharp_height_bound_cancelled_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                      3 ^ (j + 2) * Decode007.Hyp.tower 3 (12 * j + 90) ^ (j + 1) * max z.num.natAbs z.den ^ (j + 2)
+info: Decode/Audit.lean:111:0: Decode007.height_bound_nine_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                      9 * Decode007.Hyp.tower 3 90 * max z.num.natAbs z.den ^ 2
+info: Decode/Audit.lean:112:0: Decode007.height_bound_ge_four_rat : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                      243 * Decode007.Hyp.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+info: Decode/Audit.lean:113:0: Decode007.sharp_height_bound_real : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                    3 ^ (1 + 1 / (↑j + 1)) * ↑(Decode007.Hyp.tower 3 (12 * j + 90)) * ↑u.natAbs ^ (1 / (↑j + 1)) *
+                        ↑(max u.natAbs v.natAbs) *
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+info: Decode/Audit.lean:114:0: Decode007.sharp_height_bound_real_rat : Decode007.HypA →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                        3 ^ (1 + 1 / (↑j + 1)) * ↑(Decode007.Hyp.tower 3 (12 * j + 90)) *
+                              ↑z.num.natAbs ^ (1 / (↑j + 1)) *
+                            ↑(max z.num.natAbs z.den) *
+                          ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+info: Decode/Audit.lean:115:0: Decode007.exists_primitive_rep : ∀ (x y : ℚ), ∃ a b q, 0 < q ∧ x = ↑a / ↑q ∧ y = ↑b / ↑q ∧ (↑(a.gcd b)).gcd q = 1
+info: Decode/Audit.lean:116:0: Decode007.preimage_in_box : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧ max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤ Decode007.searchBound z
+info: Decode/Audit.lean:117:0: Decode007.image_iff_box : Decode007.HypA →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+info: Decode/Audit.lean:118:0: Decode007.preimage_unique : Decode007.HypI →
+  ∀ {n : ℕ},
+    Odd n →
+      (fun x => 2 ^ x)^[6] 421 ≤ n →
+        ∀ {z x y x' y' : ℚ}, x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: Decode/Audit.lean:119:0: Decode007.decode : Decode007.HypA →
+  Decode007.HypI →
+    ∀ {n : ℕ},
+      Odd n →
+        (fun x => 2 ^ x)^[6] 421 ≤ n →
+          ∀ (z : ℚ),
+            (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+              ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                  ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                    (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z ∧
+                      ∀ (x y : ℚ), x ^ n + 3 * y ^ n = z → x = ↑a / ↑q ∧ y = ↑b / ↑q
+info: Decode/Audit.lean:120:0: Decode007.preimage_in_box_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤ Decode007.searchBound4 z
+info: Decode/Audit.lean:121:0: Decode007.image_iff_box_ge_four : Decode007.HypA →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+info: Decode/Audit.lean:122:0: Decode007.small_preimage : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∃ s t, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = ↑s ∧ y = ↑t
+info: Decode/Audit.lean:123:0: Decode007.image_odd_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+info: Decode/Audit.lean:124:0: Decode007.image_even_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Even n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+info: Decode/Audit.lean:125:0: Decode007.image_odd_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+info: Decode/Audit.lean:126:0: Decode007.image_even_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Even n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+info: Decode/Audit.lean:127:0: Decode007.preimage_unique_tail : Decode007.HypA →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: Decode/Audit.lean:128:0: Decode007.preimage_unique_tail_explicit : Decode007.HypA →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + Decode007.Hyp.tower 2 90 + 2 * L ≤ n →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: Decode/Audit.lean:129:0: Decode007.preimage_lt_two_pow : Decode007.HypA →
+  ∀ {n L lam : ℕ} (x y z : ℚ),
+    x ^ n + 3 * y ^ n = z →
+      max z.num.natAbs z.den < 2 ^ L →
+        4 + Decode007.Hyp.tower 2 90 + 2 * L ≤ (n - 6) * lam →
+          ∀ (a b q : ℤ),
+            0 < q → x = ↑a / ↑q → y = ↑b / ↑q → (↑(a.gcd b)).gcd q = 1 → max a.natAbs (max b.natAbs q.natAbs) < 2 ^ lam
+⚠ [8715/8720] Built Statements.AbcInequalityRationals (3.8s)
+warning: Statements/AbcInequalityRationals.lean:49:8: declaration uses `sorry`
+⚠ [8716/8720] Built Statements.FueterPolyaExplicit (3.8s)
+warning: Statements/FueterPolyaExplicit.lean:19:8: declaration uses `sorry`
+✔ [8717/8720] Built DecodeUpstream.Bridge (3.7s)
+ℹ [8718/8720] Built DecodeUpstream.Audit (3.3s)
+info: DecodeUpstream/Audit.lean:10:0: 'Decode007.Upstream.naturalRadical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:11:0: 'Decode007.Upstream.tower_eq' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:12:0: 'Decode007.Upstream.naturalInequalityAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:13:0: 'Decode007.Upstream.abcInequality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:14:0: 'Decode007.Upstream.hypA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:15:0: 'Decode007.Upstream.hypI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:16:0: 'Decode007.Upstream.hypA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:17:0: 'Decode007.Upstream.hypI_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:18:0: 'Decode007.Upstream.abc2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:19:0: 'Decode007.Upstream.abcPow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:20:0: 'Decode007.Upstream.searchBound_eq' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:21:0: 'Decode007.Upstream.searchBound4_eq' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:22:0: 'Decode007.Upstream.naturalRadical_dvd_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:23:0: 'Decode007.Upstream.naturalRadical_le_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:24:0: 'Decode007.Upstream.abc2_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:25:0: 'Decode007.Upstream.one_le_tower_succ' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:26:0: 'Decode007.Upstream.one_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:27:0: 'Decode007.Upstream.abc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:28:0: 'Decode007.Upstream.gcd3_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:29:0: 'Decode007.Upstream.no_pow_eq_three_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:30:0: 'Decode007.Upstream.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:31:0: 'Decode007.Upstream.prod_dvd_pow' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:32:0: 'Decode007.Upstream.main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:33:0: 'Decode007.Upstream.height_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:34:0: 'Decode007.Upstream.height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:35:0: 'Decode007.Upstream.height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:36:0: 'Decode007.Upstream.abcPow_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:37:0: 'Decode007.Upstream.one_le_tower3' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:38:0: 'Decode007.Upstream.abcPow_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:39:0: 'Decode007.Upstream.prodA' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:40:0: 'Decode007.Upstream.prodB' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:41:0: 'Decode007.Upstream.sharp_nat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:42:0: 'Decode007.Upstream.sharp_main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:43:0: 'Decode007.Upstream.degenerate_Mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:44:0: 'Decode007.Upstream.deg_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:45:0: 'Decode007.Upstream.sharp_bound_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:46:0: 'Decode007.Upstream.sharp_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:47:0: 'Decode007.Upstream.nine_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:48:0: 'Decode007.Upstream.four_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:49:0: 'Decode007.Upstream.sharp_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:50:0: 'Decode007.Upstream.sharp_height_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:51:0: 'Decode007.Upstream.height_bound_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:52:0: 'Decode007.Upstream.height_bound_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:53:0: 'Decode007.Upstream.rat_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:54:0: 'Decode007.Upstream.sharp_height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:55:0: 'Decode007.Upstream.sharp_height_bound_all_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:56:0: 'Decode007.Upstream.height_bound_nine_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:57:0: 'Decode007.Upstream.height_bound_ge_four_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:58:0: 'Decode007.Upstream.sharp_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:59:0: 'Decode007.Upstream.sharp_height_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:60:0: 'Decode007.Upstream.sharp_height_bound_cancelled_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:61:0: 'Decode007.Upstream.rpow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:62:0: 'Decode007.Upstream.real_form_of_nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:63:0: 'Decode007.Upstream.sharp_height_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:64:0: 'Decode007.Upstream.sharp_height_bound_real_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:65:0: 'Decode007.Upstream.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:66:0: 'Decode007.Upstream.exists_primitive_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:67:0: 'Decode007.Upstream.preimage_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:68:0: 'Decode007.Upstream.image_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:69:0: 'Decode007.Upstream.lt_two_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:70:0: 'Decode007.Upstream.le_iterate_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:71:0: 'Decode007.Upstream.seven_le_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:72:0: 'Decode007.Upstream.preimage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:73:0: 'Decode007.Upstream.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:74:0: 'Decode007.Upstream.preimage_in_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:75:0: 'Decode007.Upstream.image_iff_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:76:0: 'Decode007.Upstream.small_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:77:0: 'Decode007.Upstream.image_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:78:0: 'Decode007.Upstream.odd_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:79:0: 'Decode007.Upstream.even_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:80:0: 'Decode007.Upstream.image_odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:81:0: 'Decode007.Upstream.image_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:82:0: 'Decode007.Upstream.tower_succ'' depends on axioms: [propext, Quot.sound]
+info: DecodeUpstream/Audit.lean:83:0: 'Decode007.Upstream.searchBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:84:0: 'Decode007.Upstream.image_odd_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:85:0: 'Decode007.Upstream.image_even_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:86:0: 'Decode007.Upstream.preimage_unique_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:87:0: 'Decode007.Upstream.preimage_unique_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:88:0: 'Decode007.Upstream.preimage_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:91:0: 'AbcInequalityRationals.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:92:0: 'FueterPolyaExplicit.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: DecodeUpstream/Audit.lean:95:0: def AbcInequalityRationals.Statement : Prop :=
+AbcInequalityRationals.AbcStatement.AbcInequality
+info: DecodeUpstream/Audit.lean:96:0: def AbcInequalityRationals.AbcStatement.AbcInequality : Prop :=
+∀ (n : ℕ),
+  AbcInequalityRationals.AbcStatement.NaturalInequalityAt (1 / (↑n + 1))
+    ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * n + 90))
+info: DecodeUpstream/Audit.lean:97:0: def AbcInequalityRationals.AbcStatement.NaturalInequalityAt : ℝ → ℝ → Prop :=
+fun ε K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b →
+        a.Coprime b → a + b = c → ↑c ≤ K * ↑(AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c)) ^ (1 + ε)
+info: DecodeUpstream/Audit.lean:98:0: def AbcInequalityRationals.AbcStatement.naturalRadical : ℕ → ℕ :=
+fun m => ∏ p ∈ m.primeFactors, p
+info: DecodeUpstream/Audit.lean:99:0: def AbcInequalityRationals.AbcStatement.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x AbcInequalityRationals.AbcStatement.tower._f x_1
+info: DecodeUpstream/Audit.lean:100:0: def FueterPolyaExplicit.Statement : Prop :=
+FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom 421
+info: DecodeUpstream/Audit.lean:101:0: def FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom : ℕ → Prop :=
+fun z => ∀ (n : ℕ), Odd n → (fun x => 2 ^ x)^[6] z ≤ n → Function.Injective fun p => p.1 ^ n + 3 * p.2 ^ n
+info: DecodeUpstream/Audit.lean:104:0: Decode007.Upstream.height_bound_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                      27 * ↑(AbcInequalityRationals.AbcStatement.tower 3 90) * ↑(max z.num.natAbs z.den) ^ 6
+info: DecodeUpstream/Audit.lean:105:0: Decode007.Upstream.height_bound_of_abc : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                  27 * ↑(AbcInequalityRationals.AbcStatement.tower 3 90) * ↑(max u.natAbs v.natAbs) ^ 6
+info: DecodeUpstream/Audit.lean:106:0: @Decode007.Upstream.height_bound_int : ∀ {K : ℝ},
+  Decode007.Abc2 K →
+    1 ≤ K →
+      ∀ {n : ℕ},
+        6 ≤ n →
+          ∀ {a b q u v : ℤ},
+            0 < q →
+              0 < v →
+                (↑(a.gcd b)).gcd q = 1 →
+                  v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤ 27 * K * ↑(max u.natAbs v.natAbs) ^ 6
+info: DecodeUpstream/Audit.lean:107:0: Decode007.Upstream.abcPow_of_statement : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ), Decode007.AbcPow j (AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90))
+info: DecodeUpstream/Audit.lean:108:0: Decode007.Upstream.sharp_height_bound : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                    3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                        (u.natAbs * max u.natAbs v.natAbs ^ (j + 1)) *
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: DecodeUpstream/Audit.lean:109:0: Decode007.Upstream.sharp_height_bound_all : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                  3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                      max u.natAbs v.natAbs ^ (j + 2) *
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: DecodeUpstream/Audit.lean:110:0: Decode007.Upstream.sharp_height_bound_cancelled : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                  3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                    max u.natAbs v.natAbs ^ (j + 2)
+info: DecodeUpstream/Audit.lean:111:0: Decode007.Upstream.height_bound_nine : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                  9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max u.natAbs v.natAbs ^ 2
+info: DecodeUpstream/Audit.lean:112:0: Decode007.Upstream.height_bound_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                  243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max u.natAbs v.natAbs ^ 5
+info: DecodeUpstream/Audit.lean:113:0: Decode007.Upstream.sharp_height_bound_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                        3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                            (z.num.natAbs * max z.num.natAbs z.den ^ (j + 1)) *
+                          max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: DecodeUpstream/Audit.lean:114:0: Decode007.Upstream.sharp_height_bound_all_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                      3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                          max z.num.natAbs z.den ^ (j + 2) *
+                        max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+info: DecodeUpstream/Audit.lean:115:0: Decode007.Upstream.sharp_height_bound_cancelled_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                      3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                        max z.num.natAbs z.den ^ (j + 2)
+info: DecodeUpstream/Audit.lean:116:0: Decode007.Upstream.height_bound_nine_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                      9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max z.num.natAbs z.den ^ 2
+info: DecodeUpstream/Audit.lean:117:0: Decode007.Upstream.height_bound_ge_four_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                      243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+info: DecodeUpstream/Audit.lean:118:0: Decode007.Upstream.sharp_height_bound_real : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                    3 ^ (1 + 1 / (↑j + 1)) * ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90)) *
+                          ↑u.natAbs ^ (1 / (↑j + 1)) *
+                        ↑(max u.natAbs v.natAbs) *
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+info: DecodeUpstream/Audit.lean:119:0: Decode007.Upstream.sharp_height_bound_real_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                        3 ^ (1 + 1 / (↑j + 1)) * ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90)) *
+                              ↑z.num.natAbs ^ (1 / (↑j + 1)) *
+                            ↑(max z.num.natAbs z.den) *
+                          ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+info: DecodeUpstream/Audit.lean:120:0: Decode007.Upstream.exists_primitive_rep : ∀ (x y : ℚ),
+  ∃ a b q, 0 < q ∧ x = ↑a / ↑q ∧ y = ↑b / ↑q ∧ (↑(a.gcd b)).gcd q = 1
+info: DecodeUpstream/Audit.lean:121:0: Decode007.Upstream.preimage_in_box : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧ max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤ Decode007.searchBound z
+info: DecodeUpstream/Audit.lean:122:0: Decode007.Upstream.image_iff_box : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+info: DecodeUpstream/Audit.lean:123:0: Decode007.Upstream.preimage_unique : FueterPolyaExplicit.Statement →
+  ∀ {n : ℕ},
+    Odd n →
+      (fun x => 2 ^ x)^[6] 421 ≤ n →
+        ∀ {z x y x' y' : ℚ}, x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: DecodeUpstream/Audit.lean:124:0: Decode007.Upstream.decode : AbcInequalityRationals.Statement →
+  FueterPolyaExplicit.Statement →
+    ∀ {n : ℕ},
+      Odd n →
+        (fun x => 2 ^ x)^[6] 421 ≤ n →
+          ∀ (z : ℚ),
+            (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+              ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                  ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                    (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z ∧
+                      ∀ (x y : ℚ), x ^ n + 3 * y ^ n = z → x = ↑a / ↑q ∧ y = ↑b / ↑q
+info: DecodeUpstream/Audit.lean:125:0: Decode007.Upstream.preimage_in_box_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤ Decode007.searchBound4 z
+info: DecodeUpstream/Audit.lean:126:0: Decode007.Upstream.image_iff_box_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+info: DecodeUpstream/Audit.lean:127:0: Decode007.Upstream.small_preimage : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∃ s t, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = ↑s ∧ y = ↑t
+info: DecodeUpstream/Audit.lean:128:0: Decode007.Upstream.image_odd_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+info: DecodeUpstream/Audit.lean:129:0: Decode007.Upstream.image_even_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Even n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+info: DecodeUpstream/Audit.lean:130:0: Decode007.Upstream.image_odd_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+info: DecodeUpstream/Audit.lean:131:0: Decode007.Upstream.image_even_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Even n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+info: DecodeUpstream/Audit.lean:132:0: Decode007.Upstream.preimage_unique_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: DecodeUpstream/Audit.lean:133:0: Decode007.Upstream.preimage_unique_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+info: DecodeUpstream/Audit.lean:134:0: Decode007.Upstream.preimage_lt_two_pow : AbcInequalityRationals.Statement →
+  ∀ {n L lam : ℕ} (x y z : ℚ),
+    x ^ n + 3 * y ^ n = z →
+      max z.num.natAbs z.den < 2 ^ L →
+        4 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ (n - 6) * lam →
+          ∀ (a b q : ℤ),
+            0 < q → x = ↑a / ↑q → y = ↑b / ↑q → (↑(a.gcd b)).gcd q = 1 → max a.natAbs (max b.natAbs q.natAbs) < 2 ^ lam
+✔ [8719/8720] Built DecodeUpstream (3.2s)
+Build completed successfully (8720 jobs).
+build log check (lake build DecodeUpstream): build completed; the only lines that mention sorry are 4 of the 4 expected lines about the two announced placeholders
+== 8. axiom report of the bridge (DecodeUpstream/Audit.lean), comparison with revision 2 ==
+'Decode007.Upstream.naturalRadical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.tower_eq' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.naturalInequalityAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.abcInequality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.hypA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.hypI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.hypA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.hypI_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.abc2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.abcPow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.searchBound_eq' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.searchBound4_eq' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.naturalRadical_dvd_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.naturalRadical_le_of_dvd_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.abc2_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.one_le_tower_succ' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.one_le_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.abc_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.gcd3_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.no_pow_eq_three_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.prod_dvd_pow' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.abcPow_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.one_le_tower3' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.abcPow_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.prodA' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.prodB' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.sharp_nat_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_main_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.degenerate_Mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.deg_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_bound_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.nine_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.four_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.rat_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_all_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_nine_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.height_bound_ge_four_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_cancelled_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.rpow_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.real_form_of_nat_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.sharp_height_bound_real_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.exists_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.exists_primitive_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.preimage_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_iff_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.lt_two_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.le_iterate_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.seven_le_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.preimage_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.preimage_in_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_iff_box_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.small_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_iff_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.odd_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.even_pow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_odd_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.tower_succ'' depends on axioms: [propext, Quot.sound]
+'Decode007.Upstream.searchBound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_odd_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.image_even_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.preimage_unique_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.preimage_unique_tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decode007.Upstream.preimage_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcInequalityRationals.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FueterPolyaExplicit.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+def AbcInequalityRationals.Statement : Prop :=
+AbcInequalityRationals.AbcStatement.AbcInequality
+def AbcInequalityRationals.AbcStatement.AbcInequality : Prop :=
+∀ (n : ℕ),
+  AbcInequalityRationals.AbcStatement.NaturalInequalityAt (1 / (↑n + 1))
+    ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * n + 90))
+def AbcInequalityRationals.AbcStatement.NaturalInequalityAt : ℝ → ℝ → Prop :=
+fun ε K =>
+  ∀ (a b c : ℕ),
+    0 < a →
+      0 < b →
+        a.Coprime b → a + b = c → ↑c ≤ K * ↑(AbcInequalityRationals.AbcStatement.naturalRadical (a * b * c)) ^ (1 + ε)
+def AbcInequalityRationals.AbcStatement.naturalRadical : ℕ → ℕ :=
+fun m => ∏ p ∈ m.primeFactors, p
+def AbcInequalityRationals.AbcStatement.tower : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x AbcInequalityRationals.AbcStatement.tower._f x_1
+def FueterPolyaExplicit.Statement : Prop :=
+FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom 421
+def FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom : ℕ → Prop :=
+fun z => ∀ (n : ℕ), Odd n → (fun x => 2 ^ x)^[6] z ≤ n → Function.Injective fun p => p.1 ^ n + 3 * p.2 ^ n
+Decode007.Upstream.height_bound_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                      27 * ↑(AbcInequalityRationals.AbcStatement.tower 3 90) * ↑(max z.num.natAbs z.den) ^ 6
+Decode007.Upstream.height_bound_of_abc : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
+                  27 * ↑(AbcInequalityRationals.AbcStatement.tower 3 90) * ↑(max u.natAbs v.natAbs) ^ 6
+@Decode007.Upstream.height_bound_int : ∀ {K : ℝ},
+  Decode007.Abc2 K →
+    1 ≤ K →
+      ∀ {n : ℕ},
+        6 ≤ n →
+          ∀ {a b q u v : ℤ},
+            0 < q →
+              0 < v →
+                (↑(a.gcd b)).gcd q = 1 →
+                  v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                    ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤ 27 * K * ↑(max u.natAbs v.natAbs) ^ 6
+Decode007.Upstream.abcPow_of_statement : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ), Decode007.AbcPow j (AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90))
+Decode007.Upstream.sharp_height_bound : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                    3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                        (u.natAbs * max u.natAbs v.natAbs ^ (j + 1)) *
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.Upstream.sharp_height_bound_all : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                  3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                      max u.natAbs v.natAbs ^ (j + 2) *
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.Upstream.sharp_height_bound_cancelled : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                  3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                    max u.natAbs v.natAbs ^ (j + 2)
+Decode007.Upstream.height_bound_nine : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                  9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max u.natAbs v.natAbs ^ 2
+Decode007.Upstream.height_bound_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            (↑(a.gcd b)).gcd q = 1 →
+              v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                  243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max u.natAbs v.natAbs ^ 5
+Decode007.Upstream.sharp_height_bound_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                        3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                            (z.num.natAbs * max z.num.natAbs z.den ^ (j + 1)) *
+                          max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.Upstream.sharp_height_bound_all_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1)) ≤
+                      3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                          max z.num.natAbs z.den ^ (j + 2) *
+                        max a.natAbs (max b.natAbs q.natAbs) ^ (3 * j + 6)
+Decode007.Upstream.sharp_height_bound_cancelled_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n * (j + 1) - (3 * j + 6)) ≤
+                      3 ^ (j + 2) * AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90) ^ (j + 1) *
+                        max z.num.natAbs z.den ^ (j + 2)
+Decode007.Upstream.height_bound_nine_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤
+                      9 * AbcInequalityRationals.AbcStatement.tower 3 90 * max z.num.natAbs z.den ^ 2
+Decode007.Upstream.height_bound_ge_four_rat : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∀ (a b q : ℤ),
+            0 < q →
+              x = ↑a / ↑q →
+                y = ↑b / ↑q →
+                  (↑(a.gcd b)).gcd q = 1 →
+                    max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤
+                      243 * AbcInequalityRationals.AbcStatement.tower 3 126 ^ 4 * max z.num.natAbs z.den ^ 5
+Decode007.Upstream.sharp_height_bound_real : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ {a b q u v : ℤ},
+        0 < q →
+          0 < v →
+            u ≠ 0 →
+              (↑(a.gcd b)).gcd q = 1 →
+                v * (a ^ n + 3 * b ^ n) = u * q ^ n →
+                  ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                    3 ^ (1 + 1 / (↑j + 1)) * ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90)) *
+                          ↑u.natAbs ^ (1 / (↑j + 1)) *
+                        ↑(max u.natAbs v.natAbs) *
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+Decode007.Upstream.sharp_height_bound_real_rat : AbcInequalityRationals.Statement →
+  ∀ (j : ℕ) {n : ℕ},
+    2 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          z ≠ 0 →
+            ∀ (a b q : ℤ),
+              0 < q →
+                x = ↑a / ↑q →
+                  y = ↑b / ↑q →
+                    (↑(a.gcd b)).gcd q = 1 →
+                      ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤
+                        3 ^ (1 + 1 / (↑j + 1)) * ↑(AbcInequalityRationals.AbcStatement.tower 3 (12 * j + 90)) *
+                              ↑z.num.natAbs ^ (1 / (↑j + 1)) *
+                            ↑(max z.num.natAbs z.den) *
+                          ↑(max a.natAbs (max b.natAbs q.natAbs)) ^ (3 + 3 / (↑j + 1))
+Decode007.Upstream.exists_primitive_rep : ∀ (x y : ℚ),
+  ∃ a b q, 0 < q ∧ x = ↑a / ↑q ∧ y = ↑b / ↑q ∧ (↑(a.gcd b)).gcd q = 1
+Decode007.Upstream.preimage_in_box : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧ max a.natAbs (max b.natAbs q.natAbs) ^ (n - 6) ≤ Decode007.searchBound z
+Decode007.Upstream.image_iff_box : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    7 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+Decode007.Upstream.preimage_unique : FueterPolyaExplicit.Statement →
+  ∀ {n : ℕ},
+    Odd n →
+      (fun x => 2 ^ x)^[6] 421 ≤ n →
+        ∀ {z x y x' y' : ℚ}, x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.Upstream.decode : AbcInequalityRationals.Statement →
+  FueterPolyaExplicit.Statement →
+    ∀ {n : ℕ},
+      Odd n →
+        (fun x => 2 ^ x)^[6] 421 ≤ n →
+          ∀ (z : ℚ),
+            (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+              ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound z)) ↑(Decode007.searchBound z),
+                  ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound z),
+                    (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z ∧
+                      ∀ (x y : ℚ), x ^ n + 3 * y ^ n = z → x = ↑a / ↑q ∧ y = ↑b / ↑q
+Decode007.Upstream.preimage_in_box_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z),
+                x = ↑a / ↑q ∧
+                  y = ↑b / ↑q ∧
+                    (↑(a.gcd b)).gcd q = 1 ∧
+                      max a.natAbs (max b.natAbs q.natAbs) ^ (4 * n - 15) ≤ Decode007.searchBound4 z
+Decode007.Upstream.image_iff_box_ge_four : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    4 ≤ n →
+      ∀ (z : ℚ),
+        (∃ x y, x ^ n + 3 * y ^ n = z) ↔
+          ∃ a ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+            ∃ b ∈ Finset.Icc (-↑(Decode007.searchBound4 z)) ↑(Decode007.searchBound4 z),
+              ∃ q ∈ Finset.Icc 1 ↑(Decode007.searchBound4 z), (↑a / ↑q) ^ n + 3 * (↑b / ↑q) ^ n = z
+Decode007.Upstream.small_preimage : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      ∀ (x y z : ℚ),
+        x ^ n + 3 * y ^ n = z →
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∃ s t, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = ↑s ∧ y = ↑t
+Decode007.Upstream.image_odd_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+Decode007.Upstream.image_even_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Even n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) → ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+Decode007.Upstream.image_odd_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ m, -4 ≤ m ∧ m ≤ 4 ∧ z = ↑m)
+Decode007.Upstream.image_even_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Even n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ((∃ x y, x ^ n + 3 * y ^ n = z) ↔ z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4)
+Decode007.Upstream.preimage_unique_tail : AbcInequalityRationals.Statement →
+  ∀ {n : ℕ},
+    6 ≤ n →
+      Odd n →
+        ∀ (z : ℚ),
+          Decode007.searchBound z < 2 ^ (n - 6) →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.Upstream.preimage_unique_tail_explicit : AbcInequalityRationals.Statement →
+  ∀ {n L : ℕ},
+    Odd n →
+      ∀ (z : ℚ),
+        max z.num.natAbs z.den < 2 ^ L →
+          10 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ n →
+            ∀ (x y x' y' : ℚ), x ^ n + 3 * y ^ n = z → x' ^ n + 3 * y' ^ n = z → x = x' ∧ y = y'
+Decode007.Upstream.preimage_lt_two_pow : AbcInequalityRationals.Statement →
+  ∀ {n L lam : ℕ} (x y z : ℚ),
+    x ^ n + 3 * y ^ n = z →
+      max z.num.natAbs z.den < 2 ^ L →
+        4 + AbcInequalityRationals.AbcStatement.tower 2 90 + 2 * L ≤ (n - 6) * lam →
+          ∀ (a b q : ℤ),
+            0 < q → x = ↑a / ↑q → y = ↑b / ↑q → (↑(a.gcd b)).gcd q = 1 → max a.natAbs (max b.natAbs q.natAbs) < 2 ^ lam
+axiom check (Decode007.Upstream): 79 theorem(s) in the sources, 79 in the report, all within [propext, Classical.choice, Quot.sound]
+comparison with revision 2: 84 comparisons, all identical
+== 9. kernel replay of the compiled modules (leanchecker) ==
+replaying DecodeUpstream.Bridge
+replaying Decode.Tail
+replaying Decode.Decoding
+replaying Decode.SharpReal
+replaying Decode.Sharp
+replaying Decode.Height
+replaying Decode.Hypotheses
+leanchecker: OK
+2026-12-10T00:44:59Z
+== done: all checks passed ==

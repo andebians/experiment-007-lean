@@ -1,0 +1,20 @@
+read-only copy of a1e013a7d8e3edc55eef858a852ca7c7496526e7 (git archive), network denied by sandbox-exec, 2026-12-10T00:52:18Z
+Python 3.15.2
+== python3 verify_generated.py ==
+Decode/Audit.lean is identical to the output of tools/gen_audit.py
+DecodeUpstream/Bridge.lean is identical to the output of tools/gen_bridge.py bridge
+DecodeUpstream/Audit.lean is identical to the output of tools/gen_bridge.py audit
+generated files: all up to date
+exit status: 0
+== python3 verify_numerics.py ==
+Python 3.15.2
+code/check.py (sha256 1cc46b1860800157ee0eb647864ae8a5a8a90fc43cbcd49632152837b1073837), 0.0 s
+  output identical to expected/check_output.txt (1 lines)
+code/check_improved.py (sha256 6f4c7d8a610f0b8734808a6b065e362fbf94f3edd62a30924a9a50fe70387776), 0.6 s
+  output identical to expected/check_improved_output.txt (1 lines)
+code/check_sharp.py (sha256 2949489e147ba66531bca32b40cb47281ce202c370b6074c4b7eadc43cc3772a), 2.0 s
+  output identical to expected/check_sharp_output.txt (19 lines)
+code/check_uniqueness.py (sha256 0c05cc40c327140c952b4b88ee5261d7eb1ecf24b0e33f99e72ac0fe9b2f99b3), 4.4 s
+  output identical to expected/check_uniqueness_output.txt (5 lines)
+numerical checks: all 4 passed
+exit status: 0

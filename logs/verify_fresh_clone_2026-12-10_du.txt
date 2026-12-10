@@ -1,0 +1,2 @@
+7.6G	experiment-007-lean/.lake
+440M	cache

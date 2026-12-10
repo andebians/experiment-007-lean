@@ -1,0 +1,5 @@
+clone of https://github.com/andebians/experiment-007-lean at a1e013a7d8e3edc55eef858a852ca7c7496526e7 2026-12-10T00:42:05Z
+git status --porcelain (empty if clean):
+28ce76ed23497037baffb480eef330a9dc550ee165085c8cca96f4c8adf4d29b  verify.sh
+c108a6a8b0b4c95ca9dac0b6505ca576dba8f232c7d2c29ae4ae4fa44f938e4f  tools/test_verify_cases.sh
+1622d336f0483a68878645fa1b7705c7ddbeb39dbbc3593950b66f04c828fc0a  certxiv.json

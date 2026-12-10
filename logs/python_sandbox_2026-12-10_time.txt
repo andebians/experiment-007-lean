@@ -1,0 +1,38 @@
+== /usr/bin/time -l for python3 verify_generated.py ==
+        0.03 real         0.02 user         0.00 sys
+            17039360  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1991  page reclaims
+                  49  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+                  16  involuntary context switches
+           393940881  instructions retired
+           115200810  cycles elapsed
+             9126392  peak memory footprint
+== /usr/bin/time -l for python3 verify_numerics.py ==
+        6.99 real         6.95 user         0.03 sys
+            39288832  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3455  page reclaims
+                  48  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+                  65  involuntary context switches
+        147967831620  instructions retired
+         27910201106  cycles elapsed
+            29688336  peak memory footprint

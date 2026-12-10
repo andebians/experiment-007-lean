@@ -91,22 +91,31 @@ to 8 are also written to `logs/run/` (not under version control).
 ill-typed theorem added without the kernel check (only `leanchecker` notices it); a toolchain
 without `leanchecker`, with and without the elan proxy (the script must stop); a theorem whose
 proof is `sorryAx`, added by a metaprogram (the build output check must stop the script).
+`tools/test_checkers.py` runs the checkers of steps 5, 6 and 8 on the outputs in `logs/run/` and on
+altered copies of them (a line that mentions `sorry` or an error, a missing success line,
+`sorryAx` or an axiom of the author's own in the axiom report, a missing theorem, a changed
+statement); each checker must pass on the outputs and reject every altered copy.
 
 **certXiv replay.**  `certxiv.json` lists the two Python checks `verify_generated.py` and
-`verify_numerics.py`; both need only the Python standard library (version 3.12 or later) and
-write nothing.  The Lean project at the top level is found by certXiv's search; its replay runs
+`verify_numerics.py`; both use only the Python standard library and write nothing.  They were run
+with Python 3.15.2; their syntax was checked against the grammar of Python 3.12 (the version of
+the certXiv replay) with the `feature_version` option of Python's parser, but they were not run
+under Python 3.12.  The Lean project at the top level is found by certXiv's search; its replay runs
 `lake build`, that is, the default target `Decode`.  The bridge `DecodeUpstream` is not part of
 that replay; `verify.sh` builds and checks it.
 
-**Logs.**  `logs/` holds the unedited output of `verify.sh` run from a fresh clone, and of
-`tools/test_verify_cases.sh`; `logs/README.md` says when and on which commit they were made.
+**Logs.**  `logs/` holds the unedited outputs of a run of `verify.sh` from a fresh clone with an
+empty Mathlib cache (10 December 2026, commit `a1e013a7d8e3edc55eef858a852ca7c7496526e7`), of the
+two Python checks in a read-only copy without network, of `tools/test_verify_cases.sh` and of
+`tools/test_checkers.py`; `logs/README.md` says how each was made.
 
 ## Requirements
 
 [elan](https://github.com/leanprover/elan) (it installs Lean 4.33.1 from `lean-toolchain`), git,
-python3 (3.12 or later), network access for `lake exe cache get`, and about 8 GB of disk space for
-the dependencies.  A run from a fresh clone takes 10 to 30 minutes, most of it for the download of
-the Mathlib build cache.
+python3, and network access for the dependencies and `lake exe cache get`.  In the run of
+10 December 2026 (`logs/`), from a fresh clone with an empty Mathlib cache, `verify.sh` took
+174 seconds on one macOS arm64 machine; afterwards `.lake/` took 7.6 GiB and the Mathlib cache
+440 MiB.  Times depend on the network.
 
 ## Layout
 
@@ -118,7 +127,7 @@ the Mathlib build cache.
 | `DecodeUpstream/Bridge.lean` | the bridge to the announced files (generated) |
 | `DecodeUpstream/Audit.lean` | axiom report and main statements of the bridge (generated) |
 | `verify.sh`, `verify_generated.py`, `verify_numerics.py`, `certxiv.json` | the checks |
-| `tools/` | generators, check scripts, test of `verify.sh` |
+| `tools/` | generators, check scripts, tests of `verify.sh` and of the check scripts |
 | `code/`, `expected/` | numerical test programs and their recorded outputs |
 | `reference/` | the axiom report of revision 2, for step 8 |
 | `logs/` | logs of the runs described in `logs/README.md` |

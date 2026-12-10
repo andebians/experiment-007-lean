@@ -1,0 +1,46 @@
+test of a verify.sh with sha256 28ce76ed23497037baffb480eef330a9dc550ee165085c8cca96f4c8adf4d29b
+2026-12-10T00:45:07Z
+case 1: exit status 0; success line ("leanchecker: OK" or "all checks passed"): yes
+  lines of the output about leanchecker, the kernel, sorry and errors, and the last line:
+    warning: Statements/AbcInequalityRationals.lean:49:8: declaration uses `sorry`
+    warning: Statements/FueterPolyaExplicit.lean:19:8: declaration uses `sorry`
+    == 9. kernel replay of the compiled modules (leanchecker) ==
+    leanchecker: OK
+    last: == done: all checks passed ==
+  verdict: as expected
+case 2: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel, sorry and errors, and the last line:
+    warning: Statements/AbcInequalityRationals.lean:49:8: declaration uses `sorry`
+    warning: Statements/FueterPolyaExplicit.lean:19:8: declaration uses `sorry`
+    == 9. kernel replay of the compiled modules (leanchecker) ==
+    leanchecker found a problem in Decode.Tail
+    (kernel) declaration type mismatch, 'Decode007.verifyTestIllTyped' has type
+    == stopped: the kernel replay did not succeed ==
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 3a: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel, sorry and errors, and the last line:
+    warning: Statements/AbcInequalityRationals.lean:49:8: declaration uses `sorry`
+    warning: Statements/FueterPolyaExplicit.lean:19:8: declaration uses `sorry`
+    == 9. kernel replay of the compiled modules (leanchecker) ==
+    error: toolchain 'leanprover/lean4:v4.33.1' does not have the binary `WORKDIR/case3_home/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker`
+    == stopped: the kernel replay did not succeed ==
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 3b: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel, sorry and errors, and the last line:
+    warning: Statements/AbcInequalityRationals.lean:49:8: declaration uses `sorry`
+    warning: Statements/FueterPolyaExplicit.lean:19:8: declaration uses `sorry`
+    == 9. kernel replay of the compiled modules (leanchecker) ==
+    could not execute external process 'leanchecker'
+    == stopped: the kernel replay did not succeed ==
+    last: == stopped: the kernel replay did not succeed ==
+  verdict: as expected
+case 4: exit status 1; success line ("leanchecker: OK" or "all checks passed"): no
+  lines of the output about leanchecker, the kernel, sorry and errors, and the last line:
+    warning: Decode/Tail.lean:249:0: declaration uses `sorry`
+    line 5 mentions sorry: warning: Decode/Tail.lean:249:0: declaration uses `sorry`
+    == stopped: the output of lake build mentions sorry or an error ==
+    last: == stopped: the output of lake build mentions sorry or an error ==
+  verdict: as expected
+== result: all 5 runs as expected ==
