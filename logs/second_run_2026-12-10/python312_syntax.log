@@ -1,0 +1,22 @@
+2026-12-10T01:45:48Z, in the clone of 81fd75fe79ba4ca72378946e6c05c7a9c72824e5
+command: python3 tools/check_py_syntax.py 3.12 $(git ls-files '*.py')
+Python 3.15.2; grammar of Python 3.12 (ast.parse, feature_version)
+ok code/check.py
+ok code/check_improved.py
+ok code/check_sharp.py
+ok code/check_uniqueness.py
+ok tools/check_axioms.py
+ok tools/check_build_log.py
+ok tools/check_pins.py
+ok tools/check_py_syntax.py
+ok tools/compare_rev3.py
+ok tools/gen_audit.py
+ok tools/gen_bridge.py
+ok tools/scan_forbidden.py
+ok tools/test_checkers.py
+ok verify_generated.py
+ok verify_numerics.py
+imported modules (other than the files above): ast collections contextlib fractions hashlib io itertools json math os re runpy subprocess sys time
+all in the standard library of this interpreter: True
+15 file(s), 0 with a syntax error
+exit status: 0

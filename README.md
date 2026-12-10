@@ -107,25 +107,33 @@ altered copies of them (a line that mentions `sorry` or an error, a missing succ
 statement); each checker must pass on the outputs and reject every altered copy.
 
 **certXiv replay.**  `certxiv.json` lists the two Python checks `verify_generated.py` and
-`verify_numerics.py`; both use only the Python standard library and write nothing.  They were run
-with Python 3.15.2; their syntax was checked against the grammar of Python 3.12 (the version of
-the certXiv replay) with the `feature_version` option of Python's parser, but they were not run
-under Python 3.12.  The Lean project at the top level is found by certXiv's search; its replay runs
+`verify_numerics.py`; both use only the Python standard library and write nothing.  certXiv's
+submission guide (https://certxiv.org/submit, read on 10 December 2026) says that such checks run
+on Python 3.12, without network, in a read-only sandbox with 512 MB of memory.  They were not run
+under Python 3.12.  They were run with Python 3.15.2 and, in the second run below, also with
+Python 3.9.6, each time in a read-only copy without network.  In the second run
+`tools/check_py_syntax.py` parsed every Python file of the repository with the grammar of
+Python 3.12 (the `feature_version` option of Python's parser, which Python's documentation calls
+a best-effort check) and found no syntax error; the modules they import are all in the standard
+library.  The Lean project at the top level is found by certXiv's search; its replay runs
 `lake build`, that is, the default target `Decode`.  The bridge `DecodeUpstream` is not part of
 that replay; `verify.sh` builds and checks it.
 
-**Logs.**  `logs/` holds the unedited outputs of a run of `verify.sh` from a fresh clone with an
-empty Mathlib cache (10 December 2026, commit `a1e013a7d8e3edc55eef858a852ca7c7496526e7`), of the
-two Python checks in a read-only copy without network, of `tools/test_verify_cases.sh` and of
-`tools/test_checkers.py`; `logs/README.md` says how each was made.
+**Logs.**  `logs/` holds the unedited outputs of two runs on 10 December 2026, each from a fresh
+clone with an empty Mathlib cache: of `verify.sh`, of the two Python checks in a read-only copy
+without network, of `tools/test_verify_cases.sh` and of `tools/test_checkers.py`.  The first run
+was made at commit `a1e013a7d8e3edc55eef858a852ca7c7496526e7` (files at the top of `logs/`), the
+second at commit `81fd75fe79ba4ca72378946e6c05c7a9c72824e5`, which changes no Lean file and no
+step of `verify.sh` (directory `logs/second_run_2026-12-10/`, which also holds the grammar
+check); `logs/README.md` says how each was made.
 
 ## Requirements
 
 [elan](https://github.com/leanprover/elan) (it installs Lean 4.33.1 from `lean-toolchain`), git,
-python3, and network access for the dependencies and `lake exe cache get`.  In the run of
+python3, and network access for the dependencies and `lake exe cache get`.  In the two runs of
 10 December 2026 (`logs/`), from a fresh clone with an empty Mathlib cache, `verify.sh` took
-174 seconds on one macOS arm64 machine; afterwards `.lake/` took 7.6 GiB and the Mathlib cache
-440 MiB.  Times depend on the network.
+174 and 190 seconds on one macOS arm64 machine; afterwards `.lake/` took 7.6 GiB and the Mathlib
+cache 440 MiB.  Times depend on the network.
 
 ## Layout
 

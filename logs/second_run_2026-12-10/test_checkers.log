@@ -1,0 +1,43 @@
+build log, unaltered: exit status 0, expected pass: as expected
+    build log check (lake build): build completed; no line mentions sorry or an error
+build log with a warning 'declaration uses sorry' appended: exit status 1, expected failure: as expected
+    line 395 mentions sorry: warning: Decode/Tail.lean:249:0: declaration uses `sorry`
+    build log check (lake build): 1 problem(s)
+build log with an error line appended: exit status 1, expected failure: as expected
+    line 395 mentions an error: error: Decode/Tail.lean:1:0: unknown identifier 'x'
+    build log check (lake build): 1 problem(s)
+build log without the line 'Build completed successfully': exit status 1, expected failure: as expected
+    no line 'Build completed successfully'
+    build log check (lake build): 1 problem(s)
+bridge build log, unaltered: exit status 0, expected pass: as expected
+    build log check (lake build DecodeUpstream): build completed; the only lines that mention sorry are 4 of the 4 expected lines about the two announced placeholders
+bridge build log with a third 'declaration uses sorry' appended: exit status 1, expected failure: as expected
+    line 795 mentions sorry: warning: DecodeUpstream/Bridge.lean:20:8: declaration uses `sorry`
+    build log check (lake build DecodeUpstream): 1 problem(s)
+axiom report of Decode, unaltered: exit status 0, expected pass: as expected
+    axiom check (Decode007): 67 theorem(s) in the sources, 67 in the report, all within [propext, Classical.choice, Quot.sound]
+axiom report of Decode with sorryAx inserted for decode: exit status 1, expected failure: as expected
+    NON-STANDARD axioms for Decode007.decode: ['sorryAx']
+    axiom check (Decode007): 67 theorem(s) in the sources, 67 in the report, 1 problem(s)
+axiom report of Decode with an axiom of the author's own for decode: exit status 1, expected failure: as expected
+    NON-STANDARD axioms for Decode007.decode: ['Decode007.ax']
+    axiom check (Decode007): 67 theorem(s) in the sources, 67 in the report, 1 problem(s)
+axiom report of Decode without the line of decode: exit status 1, expected failure: as expected
+    MISSING in report: Decode007.decode
+    axiom check (Decode007): 67 theorem(s) in the sources, 66 in the report, 1 problem(s)
+axiom report of the bridge, unaltered: exit status 0, expected pass: as expected
+    axiom check (Decode007.Upstream): 79 theorem(s) in the sources, 79 in the report, all within [propext, Classical.choice, Quot.sound]
+axiom report of the bridge with sorryAx inserted for decode: exit status 1, expected failure: as expected
+    NON-STANDARD axioms for Decode007.Upstream.decode: ['sorryAx']
+    axiom check (Decode007.Upstream): 79 theorem(s) in the sources, 79 in the report, 1 problem(s)
+comparison with revision 2, unaltered: exit status 0, expected pass: as expected
+    comparison with revision 2: 84 comparisons, all identical
+comparison with revision 2, statement of decode in the bridge altered (Odd n -> Even n): exit status 1, expected failure: as expected
+      reference: Decode007.decode : AbcInequalityRationals.Statement → FueterPolyaExplicit.Statement → ∀ {n : ℕ}, Odd n → (fun x => 2 ^ x)^[6] 421 ≤ n → ∀ (z : ℚ), (∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ a ∈ F
+      revision 4: Decode007.decode : AbcInequalityRationals.Statement → FueterPolyaExplicit.Statement → ∀ {n : ℕ}, Even n → (fun x => 2 ^ x)^[6] 421 ≤ n → ∀ (z : ℚ), (∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ a ∈
+    comparison with revision 2: 84 comparisons, 1 difference(s)
+comparison with revision 2, statement of decode in Decode altered (Odd n -> Even n): exit status 1, expected failure: as expected
+      reference: Decode007.decode : AbcInequalityRationals.Statement → FueterPolyaExplicit.Statement → ∀ {n : ℕ}, Odd n → (fun x => 2 ^ x)^[6] 421 ≤ n → ∀ (z : ℚ), (∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ a ∈ F
+      revision 4: Decode007.decode : AbcInequalityRationals.Statement → FueterPolyaExplicit.Statement → ∀ {n : ℕ}, Even n → (fun x => 2 ^ x)^[6] 421 ≤ n → ∀ (z : ℚ), (∃ x y, x ^ n + 3 * y ^ n = z) ↔ ∃ a ∈
+    comparison with revision 2: 84 comparisons, 1 difference(s)
+== result: 15 of 15 cases as expected ==

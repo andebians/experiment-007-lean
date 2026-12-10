@@ -2,9 +2,15 @@
 
 The files in this directory are unedited outputs of the runs described below; nothing was removed
 from them or added to them.  All runs were made on 10 December 2026 (times in UTC) on one machine
-(macOS, arm64, Lean 4.33.1 through elan, Python 3.15.2).  The directory `logs/run/`, which
-`verify.sh` writes, is not under version control; `run_2026-12-10/` is a copy of it after the run
-below.
+(macOS, arm64, Lean 4.33.1 through elan, Python 3.15.2; in section 6 also Python 3.9.6).  The
+directory `logs/run/`, which `verify.sh` writes, is not under version control;
+`run_2026-12-10/` and `second_run_2026-12-10/run/` are copies of it after the two runs below.
+
+Sections 1 to 4 describe the first run, at commit `a1e013a7d8e3edc55eef858a852ca7c7496526e7`, whose
+files are at the top of this directory.  Sections 5 to 9 describe the second run, at commit
+`81fd75fe79ba4ca72378946e6c05c7a9c72824e5`, whose files are in `second_run_2026-12-10/`.  That
+commit changes no Lean file and no step of `verify.sh`: it corrects docstrings and descriptions
+and adds `tools/check_py_syntax.py`.
 
 ## 1. `verify.sh` in a fresh clone, with an empty Mathlib cache
 
@@ -54,3 +60,48 @@ repository in the commit that adds these logs; for the test it was copied into t
 log prints its SHA-256 and those of the three checkers it tests (unchanged since
 `a1e013a7d8e3edc55eef858a852ca7c7496526e7`).  Each checker passed on the unaltered output and
 rejected every altered copy (15 of 15 cases as expected).
+
+## 5. Second run: `verify.sh` in a fresh clone, with an empty Mathlib cache
+
+As in section 1, at commit `81fd75fe79ba4ca72378946e6c05c7a9c72824e5`, with a new empty directory
+as `MATHLIB_CACHE_DIR`.  The files are in `second_run_2026-12-10/`.
+
+| File | Content |
+| --- | --- |
+| `clone.txt` | the commit, the time of the clone (01:42:19), the empty output of `git status --porcelain`, and the SHA-256 of `verify.sh`, `tools/test_verify_cases.sh` and `certxiv.json` (the same as in section 1) |
+| `verify.log` | the output of `verify.sh` (standard output and standard error), from 01:42:19 to 01:45:29; it ends with `leanchecker: OK` and `== done: all checks passed ==` |
+| `time.txt` | the output of `/usr/bin/time -p` for the run, and its exit status 0 |
+| `du.txt` | `du -sh` of `.lake/` and of the cache directory after the run (binary units) |
+| `run/build.txt`, `run/build_upstream.txt`, `run/axioms_report.txt`, `run/axioms_report_upstream.txt` | as in section 1 |
+
+## 6. certXiv's Python checks under two interpreters
+
+`second_run_2026-12-10/python_sandbox.log`: as in section 2, in a read-only copy of the same commit
+(`git archive`) under `sandbox-exec` with a profile that denies all network access, but each of
+the two checks was run twice, under Python 3.15.2 (Homebrew) and under Python 3.9.6 (the
+`python3` of macOS).  All four runs passed.  `second_run_2026-12-10/python_sandbox_time.txt` holds
+the output of `/usr/bin/time -l` for the four runs: at most 11.40 seconds and 38,797,312 bytes of
+maximum resident set size.  Neither interpreter is the Python 3.12 that certXiv's submission
+guide (https://certxiv.org/submit, read on 10 December 2026) names for its replay.
+
+## 7. Grammar check against Python 3.12
+
+`second_run_2026-12-10/python312_syntax.log`: in the clone of section 5,
+`python3 tools/check_py_syntax.py 3.12 $(git ls-files '*.py')`.  The script parses each of the
+15 Python files of the repository with `ast.parse(..., feature_version=(3, 12))` of Python 3.15.2
+and lists the modules they import.  No file has a syntax error, and all imported modules are in
+the standard library.  Python's documentation calls `feature_version` a best-effort attempt: the
+check does not show that Python 3.12 accepts the files, and the files were not run under
+Python 3.12.
+
+## 8. Second run: test of `verify.sh` in five runs
+
+`second_run_2026-12-10/test_verify_cases.log` and `test_verify_cases_time.txt`: as in section 3,
+in the clone of section 5.  All five runs were as expected.
+
+## 9. Second run: test of the checkers on altered outputs
+
+`second_run_2026-12-10/test_checkers.log` and `test_checkers_exit.txt`:
+`python3 tools/test_checkers.py logs/run ../tc` in the clone of section 5, on the outputs of that
+run; the script is part of the commit.  Each checker passed on the unaltered output (5 cases) and
+rejected every altered copy made for it (10 in all): 15 of 15 cases as expected.

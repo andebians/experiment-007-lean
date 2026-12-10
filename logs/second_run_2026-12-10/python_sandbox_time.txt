@@ -1,0 +1,76 @@
+== /usr/bin/time -l for Python 3.15.2: python3 verify_generated.py ==
+        0.04 real         0.02 user         0.00 sys
+            16957440  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1961  page reclaims
+                  79  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  25  voluntary context switches
+                  32  involuntary context switches
+           399141507  instructions retired
+           128045534  cycles elapsed
+             9028064  peak memory footprint
+== /usr/bin/time -l for Python 3.15.2: python3 verify_numerics.py ==
+        7.31 real         7.28 user         0.01 sys
+            38797312  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3282  page reclaims
+                 196  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  11  voluntary context switches
+                 227  involuntary context switches
+        147446499001  instructions retired
+         28293018039  cycles elapsed
+            29196816  peak memory footprint
+== /usr/bin/time -l for Python 3.9.6: python3 verify_generated.py ==
+        0.08 real         0.05 user         0.01 sys
+            17924096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2117  page reclaims
+                 156  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  65  voluntary context switches
+                  31  involuntary context switches
+           902582741  instructions retired
+           280446445  cycles elapsed
+            12583296  peak memory footprint
+== /usr/bin/time -l for Python 3.9.6: python3 verify_numerics.py ==
+       11.40 real        11.37 user         0.02 sys
+            24576000  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2813  page reclaims
+                  72  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  23  voluntary context switches
+                 252  involuntary context switches
+        220696355179  instructions retired
+         44435502342  cycles elapsed
+            18874752  peak memory footprint
