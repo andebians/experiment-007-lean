@@ -4,8 +4,9 @@
     python3 tools/compare_rev3.py REFERENCE DECODE_REPORT UPSTREAM_REPORT
 
 REFERENCE        reference/axioms_rev2_2026-12-09.log, the axiom report of revision 2 (an
-                 unmodified copy, see reference/README.md; the Lean statements of revision 3 are
-                 those of revision 2).
+                 unmodified copy of experiments/007/lean/logs/axioms_rev2_2026-12-09.log of
+                 andebians/math-experiments, see the section "Provenance of the copied files" of
+                 README.md; the Lean statements of revision 3 are those of revision 2).
 DECODE_REPORT    the output of `lake env lean Decode/Audit.lean`.
 UPSTREAM_REPORT  the output of `lake env lean DecodeUpstream/Audit.lean`.
 
@@ -19,15 +20,19 @@ breaks lines depending on the length of a name):
      the library `Decode`.
   2. The definitions of the announced files printed in UPSTREAM_REPORT are identical to those
      printed in REFERENCE.
-  3. Textual check of the renaming: the `#check` output of the 31 main statements and the `#print`
-     output of the definitions in DECODE_REPORT become identical to those in REFERENCE once the
-     restated names are replaced by the announced ones (Decode007.HypA by
+  3. Textual check of the renaming: in DECODE_REPORT, the `#check` output of the 31 main
+     statements, the `#print` output of the 7 restated definitions (RENAME) and the `#print`
+     output of the 4 definitions Decode007.Abc2, AbcPow, searchBound and searchBound4 (DECODE_DEFS,
+     which are written with the restated tower and naturalRadical) become identical to those in
+     REFERENCE once the restated names are replaced by the announced ones (Decode007.HypA by
      AbcInequalityRationals.Statement, Decode007.Hyp.tower by
      AbcInequalityRationals.AbcStatement.tower, and so on; see RENAME).  The proof that the
      restated definitions are the announced ones is DecodeUpstream/Bridge.lean, Part 1; this
      check only shows that nothing else changed in the printed statements.
-  4. The two announced placeholders `statement` depend on `sorryAx` in UPSTREAM_REPORT, as in
-     REFERENCE (so the report would show a dependence on `sorry`).
+  4. The two announced placeholders `statement` depend on `sorryAx` in REFERENCE and in
+     UPSTREAM_REPORT (so the reports would show a dependence on `sorry`).
+
+In all 31 + 7 + (31 + 7 + 4) + 2 * 2 = 84 comparisons.
 """
 import os
 import re

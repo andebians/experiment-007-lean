@@ -3,7 +3,11 @@
 
 Comments (nested /- -/ blocks, -- lines) and string literals are stripped first, so that prose such
 as "stated there with `sorry`" does not trigger.  Exit status 1 if a forbidden token is found.
-The authoritative checks remain `#print axioms` (Decode/Audit.lean) and the kernel replay.
+The list is a first filter, not a complete one: it contains several commands that define or run
+metaprograms (`elab`, `macro`, `syntax`, `run_cmd`, `initialize`, ...), but not all of them
+(`run_meta`, `run_elab` and `#eval` are not on it).  The authoritative checks remain the build
+output, `#print axioms` (Decode/Audit.lean) and the kernel replay; tools/test_verify_cases.sh adds
+declarations with `run_meta` and shows that these checks catch them.
 """
 import re
 import sys

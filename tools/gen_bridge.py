@@ -10,14 +10,17 @@ announced ones, and it restates every theorem `Decode007.NAME` of the five proof
 `Decode007.Upstream.NAME`, in the form it had up to revision 3: the hypotheses are
 `AbcInequalityRationals.Statement` and `FueterPolyaExplicit.Statement`, and `tower` and
 `naturalRadical` are the announced definitions (the file opens
-`AbcInequalityRationals.AbcStatement`).  The statement text is taken from the proof files, with the
+`AbcInequalityRationals.AbcStatement`).  The definitions `Abc2`, `AbcPow`, `searchBound` and
+`searchBound4` of `Decode` that occur in some statements are written with the restated `tower` and
+`naturalRadical`; Part 1 of `Bridge.lean` proves their announced forms, and as printed by Lean the
+statements are those of revision 3.  The statement text is taken from the proof files, with the
 two hypothesis types replaced; each proof rewrites the announced constants into the restated ones
 and then is the theorem of `Decode`.
 
 `DecodeUpstream/Audit.lean` prints the axioms of every theorem of `Bridge.lean`, the axioms of the
 two announced placeholders `statement` (for comparison: they depend on `sorryAx`), the announced
 definitions, and `#check` of the restated main statements; tools/compare_rev3.py compares the
-latter with the statements printed in revision 2 (logs/rev2/axioms_rev2_2026-12-09.log).
+latter with the statements printed in revision 2 (reference/axioms_rev2_2026-12-09.log).
 
 verify.sh checks that both generated files are up to date.
 """

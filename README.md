@@ -43,8 +43,12 @@ announced files from the pinned mirror and proves in `DecodeUpstream/Bridge.lean
 * `Decode007.HypA = AbcInequalityRationals.Statement` and
   `Decode007.HypI = FueterPolyaExplicit.Statement` (equalities of propositions);
 * every one of the 67 theorems once more, as `Decode007.Upstream.NAME`, with the announced
-  statements as hypotheses and the announced `tower` and `naturalRadical`, that is, in the form
-  the theorems had up to revision 3.  Each is proved from the theorem of `Decode`.
+  statements as hypotheses and the announced `tower` and `naturalRadical`.  The definitions
+  `Abc2`, `AbcPow`, `searchBound` and `searchBound4` of `Decode` that occur in some of these
+  statements are written with the restated `tower` and `naturalRadical`; Part 1 of `Bridge.lean`
+  proves their announced forms (`abc2_iff`, `abcPow_iff`, `searchBound_eq`, `searchBound4_eq`).
+  As printed by Lean, the statements are those of revision 3 (step 8 below).  Each is proved
+  from the theorem of `Decode`.
 
 **Why two libraries.**  Each announced file ends with `theorem statement : Statement := sorry`.
 Up to revision 3 the proof files imported the announced files, so every build compiled them and
@@ -60,8 +64,12 @@ sorry".  Since revision 4 the default target does not compile the announced file
 `./verify.sh` (exit status 0 and last line `== done: all checks passed ==` mean success):
 
 1. scan of all Lean sources of this repository for `sorry`, `axiom`, `native_decide`, `opaque`,
-   `extern`, metaprograms and other constructs that could weaken a proof (comments and strings
-   are skipped; `tools/scan_forbidden.py`);
+   `extern`, several commands that define or run metaprograms (`elab`, `macro`, `syntax`,
+   `run_cmd`, `initialize`, ...) and other constructs that could weaken a proof (comments and
+   strings are skipped; the list of 20 words is in `tools/scan_forbidden.py`).  The list does not
+   contain every command that runs a metaprogram (`run_meta`, `run_elab` and `#eval` are not on
+   it): the scan is a first filter, and steps 5 to 9 are the checks that count;
+   `tools/test_verify_cases.sh` adds declarations with `run_meta` and shows that they catch them;
 2. `Decode/Audit.lean`, `DecodeUpstream/Bridge.lean` and `DecodeUpstream/Audit.lean` are the
    current output of their generators `tools/gen_audit.py` and `tools/gen_bridge.py`
    (`verify_generated.py`);
@@ -77,10 +85,12 @@ sorry".  Since revision 4 the default target does not compile the announced file
    Lean's two warnings about the announced placeholders and the two lines that print their axioms
    (`sorryAx`, printed for comparison);
 8. `#print axioms` for every theorem of `DecodeUpstream/Bridge.lean` shows a subset of the same
-   three axioms, and the 31 main statements in their form up to revision 3, as well as the
-   announced definitions, are printed exactly as in the axiom report of revision 2
-   (`reference/axioms_rev2_2026-12-09.log`; `tools/compare_rev3.py`, which compares up to line
-   breaks);
+   three axioms, and the printed statements agree, up to white space, with the axiom report of
+   revision 2 (`reference/axioms_rev2_2026-12-09.log`; `tools/compare_rev3.py`, 84 comparisons):
+   the 31 main statements of the bridge and the 7 announced definitions; the 31 main statements of
+   `Decode`, its 7 restated definitions and its definitions `Abc2`, `AbcPow`, `searchBound` and
+   `searchBound4`, after the restated names are replaced by the announced ones; and, in both
+   reports, the dependence of the two announced placeholders on `sorryAx` (4 checks);
 9. `leanchecker` replays every compiled module with declarations through Lean's kernel.  If
    `leanchecker` cannot be run, the script stops with exit status 1.
 

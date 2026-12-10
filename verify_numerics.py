@@ -4,7 +4,8 @@
     python3 verify_numerics.py
 
 Runs the four test programs in code/ (unchanged copies of experiments/007/code of
-andebians/math-experiments, see code/README.md), each in this process with sys.argv = [program]
+andebians/math-experiments, see the section "Provenance of the copied files" of README.md), each
+in this process with sys.argv = [program]
 (so with its default parameters) and with its standard output captured.  A program passes if it
 finishes without an exception (the programs check their claims with `assert`) and prints exactly
 the output recorded in expected/ (unchanged copies of experiments/007/logs/*_output.txt).
