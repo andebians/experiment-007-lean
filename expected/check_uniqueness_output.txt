@@ -1,0 +1,5 @@
+integer form: odd n <= 121, absolute values <= 60: 255790 coincidences (A, B) != (C, D), all with S^n <= 7 (S - 1)^n and n < 2 S
+  odd exponents with a coincidence: [1, 3] ; numbers of coincidences: [255180, 610]
+  largest ratio n / S: 1.000, for n = 3: (-3, 1) and (0, -2)
+rational form: odd n <= 289, primitive representations with M <= 12 (6153 of them): 45034 coincidences between different pairs, all with n < 2 M M'; largest such n: 3
+all assertions passed

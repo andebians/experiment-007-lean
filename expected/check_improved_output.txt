@@ -1,0 +1,1 @@
+checked 17836 cases: all structural claims and the eps=1 chain M^n <= 9 K0 |u| max(|u|,v) M^6 hold

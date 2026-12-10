@@ -6,12 +6,20 @@ defaultTargets = ["Decode"]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# Announced statements imported unmodified from the public mirror at the pinned commit;
-# they are used only as explicit hypotheses.
+# The mirror of the announced statement files, pinned in lake-manifest.json.  Mathlib (and its
+# dependencies) come through this requirement.  Since revision 4 the default library `Decode`
+# imports Mathlib only: the hypotheses (A) and (I) are restated in Decode/Hypotheses.lean.  Only
+# the library `DecodeUpstream` imports two of the announced files, which end in `:= sorry`; it
+# proves that the restated hypotheses are the announced ones.
 [[require]]
 name = "statements_12_07"
 git = "https://github.com/riccardobrasca/statements_12_07"
 rev = "cf33598912f22fb27710f3dc09dba2623aa1c0af"
 
+# Default target: the conditional results and their axiom report (`lake build`).
 [[lean_lib]]
 name = "Decode"
+
+# Not a default target (`lake build DecodeUpstream`): the bridge to the announced statement files.
+[[lean_lib]]
+name = "DecodeUpstream"

@@ -1,7 +1,144 @@
-# Experiment 007 — conditional bounds in Lean 4
+# Experiment 007 — conditional height bounds and decoding, in Lean 4 (revision 4)
 
-Run lake build from the repository root with Lean 4.33.1 and the pinned Lake manifest. The default Decode target imports the five proof modules. Decode/Audit.lean prints the axioms of the results for inspection.
+This repository holds the formal proofs and the numerical tests of experiment 007 of
+[andebians/math-experiments](https://github.com/andebians/math-experiments/tree/main/experiments/007),
+"A conditional height bound for preimages of (x, y) ↦ x^n + 3y^n" (certXiv record
+certxiv:2612.00058).  Revision 4 of the note (10 December 2026) refers to it.
 
-The abc inequality and the injectivity announcement are explicit hypotheses. This package uses the types and definitions from the pinned statements_12_07 dependency. It does not use the placeholder proofs of the two announcements. The written revision 3 includes a uniqueness remark outside the Lean development.
+The results are conditional.  They assume two statements that were announced without proof in
+December 2026 and whose Lean versions are in the public mirror
+[riccardobrasca/statements_12_07](https://github.com/riccardobrasca/statements_12_07) at commit
+`cf33598912f22fb27710f3dc09dba2623aa1c0af`:
 
-The Lean files are copied unchanged from https://github.com/andebians/math-experiments/tree/main/experiments/007/lean at revision 0fa68d6e1923998b9ceea402be69581bb25a891e2b9e91d68c8d35d8f2126a14. See the original experiment for the documented successful kernel replays and for computational checks.
+* (A) `AbcInequalityRationals.Statement` (file `Statements/AbcInequalityRationals.lean`): for every
+  `n`, every coprime `a, b ≥ 1` with `a + b = c` satisfy
+  `c ≤ T_3(12n + 90) · rad(abc)^(1 + 1/(n+1))`, where `T_3(x) = 2^2^2^x`;
+* (I) `FueterPolyaExplicit.Statement` (file `Statements/FueterPolyaExplicit.lean`): for every odd
+  `n ≥ T_6(421)`, the map `(x, y) ↦ x^n + 3y^n` is injective on `ℚ × ℚ`.
+
+Both enter only as explicit hypotheses of the theorems.  Nothing is assumed as an axiom.
+
+## What is proved
+
+**Library `Decode`** (the default target: `lake build`).  67 theorems in five files:
+`Decode/Height.lean` (the bound of revision 1, `27 · T_3(90) · H^6`), `Decode/Sharp.lean` (the
+sharpened bound at every level `j`, and the corollaries `M^(n-6) ≤ 9 · T_3(90) · H(z)^2` for
+`n ≥ 6` and `M^(4n-15) ≤ 243 · T_3(126)^4 · H(z)^5` for `n ≥ 4`), `Decode/SharpReal.lean` (the
+same with real exponents), `Decode/Decoding.lean` (every preimage lies in an explicit finite box;
+under (I) also uniqueness) and `Decode/Tail.lean` (the image for large `n`).  Here `M` is the
+largest absolute value in a primitive representation `(a/q, b/q)` of a preimage and `H(z)` the
+height of the value.  The 31 main statements are printed by the `#check` lines at the end of
+`Decode/Audit.lean`.
+
+The hypotheses are `Decode007.HypA` and `Decode007.HypI`, defined in `Decode/Hypotheses.lean`.  That
+file restates the definitions of the two announced files (`naturalRadical`, `NaturalInequalityAt`,
+`tower`, `AbcInequality`, `InjectiveFrom`) with the same bodies, in the namespace `Decode007.Hyp`.
+The library `Decode` therefore imports Mathlib and nothing else.
+
+**Library `DecodeUpstream`** (not a default target: `lake build DecodeUpstream`).  It imports the two
+announced files from the pinned mirror and proves in `DecodeUpstream/Bridge.lean`:
+
+* `Decode007.Hyp.naturalRadical = AbcInequalityRationals.AbcStatement.naturalRadical` and
+  `Decode007.Hyp.tower = AbcInequalityRationals.AbcStatement.tower`;
+* `Decode007.HypA = AbcInequalityRationals.Statement` and
+  `Decode007.HypI = FueterPolyaExplicit.Statement` (equalities of propositions);
+* every one of the 67 theorems once more, as `Decode007.Upstream.NAME`, with the announced
+  statements as hypotheses and the announced `tower` and `naturalRadical`, that is, in the form
+  the theorems had up to revision 3.  Each is proved from the theorem of `Decode`.
+
+**Why two libraries.**  Each announced file ends with `theorem statement : Statement := sorry`.
+Up to revision 3 the proof files imported the announced files, so every build compiled them and
+Lean reported the two placeholders as declarations that use `sorry`, although no theorem of the
+package depends on them (the axiom report showed this).  The certXiv replay counts such a report
+as a failure: the replay of commit `37ec772633a6139cc1a13357dd0aa7dbc9a281b6` on 9 December 2026
+(job `job-6ca3c12003a6`) ended with "[lake build] exit 0, but Lean reports a declaration that uses
+sorry".  Since revision 4 the default target does not compile the announced files; only
+`DecodeUpstream` does.
+
+## How it is checked
+
+`./verify.sh` (exit status 0 and last line `== done: all checks passed ==` mean success):
+
+1. scan of all Lean sources of this repository for `sorry`, `axiom`, `native_decide`, `opaque`,
+   `extern`, metaprograms and other constructs that could weaken a proof (comments and strings
+   are skipped; `tools/scan_forbidden.py`);
+2. `Decode/Audit.lean`, `DecodeUpstream/Bridge.lean` and `DecodeUpstream/Audit.lean` are the
+   current output of their generators `tools/gen_audit.py` and `tools/gen_bridge.py`
+   (`verify_generated.py`);
+3. the four numerical test programs in `code/` run without a failed assertion and print exactly
+   the outputs in `expected/` (`verify_numerics.py`);
+4. the dependencies are at the commits of `lake-manifest.json`, and the two announced files are
+   unmodified (`tools/check_pins.py`);
+5. `lake build` succeeds, and its output mentions neither `sorry` nor an error
+   (`tools/check_build_log.py`);
+6. `#print axioms` for every theorem of `Decode` shows a subset of `propext`, `Classical.choice`,
+   `Quot.sound` (`tools/check_axioms.py`);
+7. `lake build DecodeUpstream` succeeds; the only lines of its output that mention `sorry` are
+   Lean's two warnings about the announced placeholders and the two lines that print their axioms
+   (`sorryAx`, printed for comparison);
+8. `#print axioms` for every theorem of `DecodeUpstream/Bridge.lean` shows a subset of the same
+   three axioms, and the 31 main statements in their form up to revision 3, as well as the
+   announced definitions, are printed exactly as in the axiom report of revision 2
+   (`reference/axioms_rev2_2026-12-09.log`; `tools/compare_rev3.py`, which compares up to line
+   breaks);
+9. `leanchecker` replays every compiled module with declarations through Lean's kernel.  If
+   `leanchecker` cannot be run, the script stops with exit status 1.
+
+`SKIP_CACHE=1 ./verify.sh` skips the download of the Mathlib build cache.  The outputs of steps 5
+to 8 are also written to `logs/run/` (not under version control).
+
+`tools/test_verify_cases.sh` tests `verify.sh` itself in five runs: the repository as it is; an
+ill-typed theorem added without the kernel check (only `leanchecker` notices it); a toolchain
+without `leanchecker`, with and without the elan proxy (the script must stop); a theorem whose
+proof is `sorryAx`, added by a metaprogram (the build output check must stop the script).
+
+**certXiv replay.**  `certxiv.json` lists the two Python checks `verify_generated.py` and
+`verify_numerics.py`; both need only the Python standard library (version 3.12 or later) and
+write nothing.  The Lean project at the top level is found by certXiv's search; its replay runs
+`lake build`, that is, the default target `Decode`.  The bridge `DecodeUpstream` is not part of
+that replay; `verify.sh` builds and checks it.
+
+**Logs.**  `logs/` holds the unedited output of `verify.sh` run from a fresh clone, and of
+`tools/test_verify_cases.sh`; `logs/README.md` says when and on which commit they were made.
+
+## Requirements
+
+[elan](https://github.com/leanprover/elan) (it installs Lean 4.33.1 from `lean-toolchain`), git,
+python3 (3.12 or later), network access for `lake exe cache get`, and about 8 GB of disk space for
+the dependencies.  A run from a fresh clone takes 10 to 30 minutes, most of it for the download of
+the Mathlib build cache.
+
+## Layout
+
+| Path | Content |
+| --- | --- |
+| `Decode/Hypotheses.lean` | the hypotheses (A) and (I), restated |
+| `Decode/Height.lean`, `Sharp.lean`, `SharpReal.lean`, `Decoding.lean`, `Tail.lean` | the proofs |
+| `Decode/Audit.lean` | axiom report and main statements of `Decode` (generated) |
+| `DecodeUpstream/Bridge.lean` | the bridge to the announced files (generated) |
+| `DecodeUpstream/Audit.lean` | axiom report and main statements of the bridge (generated) |
+| `verify.sh`, `verify_generated.py`, `verify_numerics.py`, `certxiv.json` | the checks |
+| `tools/` | generators, check scripts, test of `verify.sh` |
+| `code/`, `expected/` | numerical test programs and their recorded outputs |
+| `reference/` | the axiom report of revision 2, for step 8 |
+| `logs/` | logs of the runs described in `logs/README.md` |
+
+## Provenance of the copied files
+
+Copied unchanged from [andebians/math-experiments](https://github.com/andebians/math-experiments)
+at commit `3734de295bea437038445f7f8187409a33ebfe21ae9c1c221689ae7ccd67a734` (the SHA-256 checksums
+are printed by `verify.sh`):
+
+* `code/check.py`, `code/check_improved.py`, `code/check_sharp.py`, `code/check_uniqueness.py`
+  from `experiments/007/code/`;
+* `expected/*_output.txt` from `experiments/007/logs/`;
+* `reference/axioms_rev2_2026-12-09.log` from `experiments/007/lean/logs/` (the output of
+  `lake env lean Decode/Audit.lean` for revision 2, made on 9 December 2026; the Lean statements
+  of revision 3 are those of revision 2).
+
+The proof files come from `experiments/007/lean/Decode/` of revision 3 (commit
+`0fa68d6e1923998b9ceea402be69581bb25a891e2b9e91d68c8d35d8f2126a14` of the same repository).  In
+revision 4 only their imports, the `open` lines, the names of the hypotheses and the header
+comments changed; `git diff 37ec772633a6139cc1a13357dd0aa7dbc9a281b6 -- Decode/Height.lean` and so
+on show this.  The restated definitions in `Decode/Hypotheses.lean` are taken from the two
+announced files named above.

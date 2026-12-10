@@ -1,0 +1,6 @@
+{
+  "checks": [
+    {"run": "verify_generated.py", "args": [], "timeout_seconds": 120},
+    {"run": "verify_numerics.py", "args": [], "timeout_seconds": 300}
+  ]
+}

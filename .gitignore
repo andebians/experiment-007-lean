@@ -1,2 +1,3 @@
 /.lake/
-/logs/axioms_report.txt
+/logs/run/
+__pycache__/

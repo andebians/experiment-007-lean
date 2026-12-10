@@ -1,0 +1,1 @@
+checked 2300 nonzero primitive cases, 385 zero-term cases, and 7 digit alphabets

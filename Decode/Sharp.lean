@@ -1,8 +1,9 @@
 /-
 Experiment 007, revision 2: the sharpened height bound for `x^n + 3 y^n = z` over ℚ.
 
-Everything is derived from the announced abc statement `AbcInequalityRationals.Statement`, which
-is used ONLY as an explicit hypothesis (never as an axiom).  No `sorry`.
+Everything is derived from the announced abc statement, which is used ONLY as an explicit
+hypothesis (never as an axiom).  Since revision 4 the hypothesis is `HypA`, the restatement of
+`AbcInequalityRationals.Statement` in `Decode/Hypotheses.lean`.  No `sorry`.
 
 For every level `j` (abc exponent `1 + 1/(j+1)`, constant `K_j = tower 3 (12 j + 90)`) the main
 result is the natural-number inequality
@@ -15,7 +16,7 @@ import Decode.Height
 
 namespace Decode007
 
-open AbcInequalityRationals.AbcStatement
+open Decode007.Hyp
 
 /-! ### abc at level `j`, in natural-number form -/
 
@@ -26,7 +27,7 @@ def AbcPow (j K : ℕ) : Prop :=
     c ^ (j + 1) ≤ K ^ (j + 1) * naturalRadical (a * b * c) ^ (j + 2)
 
 /-- The announced statement gives `AbcPow j (tower 3 (12 j + 90))` for every `j`. -/
-theorem abcPow_of_statement (hA : AbcInequalityRationals.Statement) (j : ℕ) :
+theorem abcPow_of_statement (hA : HypA) (j : ℕ) :
     AbcPow j (tower 3 (12 * j + 90)) := by
   intro a b c ha hb hab hsum
   have h0 := hA j a b c ha hb hab hsum
@@ -480,7 +481,7 @@ theorem four_generic {K : ℕ} (hK : AbcPow 3 K) (hK1 : 1 ≤ K) {n : ℕ} (hn :
 
 /-- **Sharpened bound, general level `j`, `u ≠ 0`.**
 `M^(n(j+1)) ≤ 3^(j+2) K_j^(j+1) |u| max(|u|,v)^(j+1) M^(3j+6)` with `K_j = tower 3 (12j+90)`. -/
-theorem sharp_height_bound (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ} (hn : 2 ≤ n)
+theorem sharp_height_bound (hA : HypA) (j : ℕ) {n : ℕ} (hn : 2 ≤ n)
     {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v) (hu : u ≠ 0)
     (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
@@ -490,7 +491,7 @@ theorem sharp_height_bound (hA : AbcInequalityRationals.Statement) (j : ℕ) {n 
   sharp_bound_ne_zero (abcPow_of_statement hA j) (one_le_tower3 _) hn hq hv hu hcop h
 
 /-- **Sharpened bound, general level `j`, all `u`** (`H^(j+2)` in place of `|u| H^(j+1)`). -/
-theorem sharp_height_bound_all (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_all (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v)
     (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
@@ -499,7 +500,7 @@ theorem sharp_height_bound_all (hA : AbcInequalityRationals.Statement) (j : ℕ)
   sharp_bound_all (abcPow_of_statement hA j) (one_le_tower3 _) hn hq hv hcop h
 
 /-- **Corollary 1 (integer form): `M^(n-6) ≤ 9 · T_3(90) · H²` for every `n ≥ 6`.** -/
-theorem height_bound_nine (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n)
+theorem height_bound_nine (hA : HypA) {n : ℕ} (hn : 6 ≤ n)
     {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v)
     (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
@@ -508,7 +509,7 @@ theorem height_bound_nine (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn 
   exact nine_generic hK (one_le_tower3 90) hn hq hv hcop h
 
 /-- **Corollary 2 (integer form): `M^(4n-15) ≤ 243 · T_3(126)⁴ · H⁵` for every `n ≥ 4`.** -/
-theorem height_bound_ge_four (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 4 ≤ n)
+theorem height_bound_ge_four (hA : HypA) {n : ℕ} (hn : 4 ≤ n)
     {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v)
     (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (4 * n - 15) ≤
@@ -537,7 +538,7 @@ theorem rat_equation {n : ℕ} (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b
   exact_mod_cast key
 
 /-- **Sharpened bound, rational form, general level `j`, `z ≠ 0`.** -/
-theorem sharp_height_bound_rat (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_rat (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (hz : z ≠ 0) (a b q : ℤ)
     (hq : 0 < q) (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
@@ -551,7 +552,7 @@ theorem sharp_height_bound_rat (hA : AbcInequalityRationals.Statement) (j : ℕ)
   exact hfin
 
 /-- **Sharpened bound, rational form, general level `j`, all `z`.** -/
-theorem sharp_height_bound_all_rat (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_all_rat (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b q : ℤ)
     (hq : 0 < q) (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
@@ -564,7 +565,7 @@ theorem sharp_height_bound_all_rat (hA : AbcInequalityRationals.Statement) (j : 
   exact hfin
 
 /-- **Corollary 1 (rational form): `M^(n-6) ≤ 9 · T_3(90) · H(z)²` for every `n ≥ 6`.** -/
-theorem height_bound_nine_rat (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n)
+theorem height_bound_nine_rat (hA : HypA) {n : ℕ} (hn : 6 ≤ n)
     (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b q : ℤ) (hq : 0 < q)
     (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n - 6) ≤
@@ -575,7 +576,7 @@ theorem height_bound_nine_rat (hA : AbcInequalityRationals.Statement) {n : ℕ} 
   exact hfin
 
 /-- **Corollary 2 (rational form): `M^(4n-15) ≤ 243 · T_3(126)⁴ · H(z)⁵` for every `n ≥ 4`.** -/
-theorem height_bound_ge_four_rat (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 4 ≤ n)
+theorem height_bound_ge_four_rat (hA : HypA) {n : ℕ} (hn : 4 ≤ n)
     (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b q : ℤ) (hq : 0 < q)
     (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (4 * n - 15) ≤
@@ -621,7 +622,7 @@ theorem sharp_bound_cancelled {j K : ℕ} (hK : AbcPow j K) (hK1 : 1 ≤ K) {n :
 
 /-- **Sharpened bound, cancelled uniform form, general level `j`** (integer data):
 `M^(n(j+1) - (3j+6)) ≤ 3^(j+2) · T_3(12j+90)^(j+1) · H^(j+2)` (truncated subtraction). -/
-theorem sharp_height_bound_cancelled (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_cancelled (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v)
     (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1) - (3 * j + 6)) ≤
@@ -629,7 +630,7 @@ theorem sharp_height_bound_cancelled (hA : AbcInequalityRationals.Statement) (j 
   sharp_bound_cancelled (abcPow_of_statement hA j) (one_le_tower3 _) hn hq hv hcop h
 
 /-- **Sharpened bound, cancelled uniform form, general level `j`** (rational data). -/
-theorem sharp_height_bound_cancelled_rat (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_cancelled_rat (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b q : ℤ)
     (hq : 0 < q) (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1) - (3 * j + 6)) ≤

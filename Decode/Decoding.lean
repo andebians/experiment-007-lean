@@ -7,7 +7,8 @@ Experiment 007, revision 2: the decoding consequences, as formal statements.
 * `preimage_unique`, `decode`: under the announced injectivity statement I (odd `n ≥ T_6(421)`),
   the witness is the unique preimage.
 
-Both upstream statements are explicit hypotheses.  No `sorry`, no axioms.
+Both upstream statements are explicit hypotheses (since revision 4 `HypA` and `HypI`, see
+`Decode/Hypotheses.lean`).  No `sorry`, no axioms.
 
 The search bound `9 · T_3(90) · H(z)²` is astronomically large (`T_3(90) = 2^2^2^90`); these
 statements say that a finite search exists, nothing about feasibility.
@@ -16,7 +17,7 @@ import Decode.Sharp
 
 namespace Decode007
 
-open AbcInequalityRationals.AbcStatement
+open Decode007.Hyp
 
 /-! ### Primitive representations -/
 
@@ -105,7 +106,7 @@ def searchBound (z : ℚ) : ℕ := 9 * tower 3 90 * (max z.num.natAbs z.den) ^ 2
 /-- **Every preimage lies in the box.**  Under A and for `n ≥ 7`, every rational solution of
 `x^n + 3 y^n = z` is `(a/q, b/q)` for a primitive integer triple in the cube
 `[-B, B]² × [1, B]`, `B = searchBound z`; moreover `max(|a|,|b|,q)^(n-6) ≤ B`. -/
-theorem preimage_in_box (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 7 ≤ n)
+theorem preimage_in_box (hA : HypA) {n : ℕ} (hn : 7 ≤ n)
     (x y z : ℚ) (h : x ^ n + 3 * y ^ n = z) :
     ∃ a ∈ Finset.Icc (-(searchBound z : ℤ)) (searchBound z),
     ∃ b ∈ Finset.Icc (-(searchBound z : ℤ)) (searchBound z),
@@ -125,7 +126,7 @@ theorem preimage_in_box (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 
 /-- **Image membership is a finite search.**  Under A and for `n ≥ 7`: `z` is a value of
 `(x, y) ↦ x^n + 3 y^n` on ℚ² iff some integer triple of the finite cube `[-B, B]² × [1, B]`,
 `B = searchBound z`, satisfies `(a/q)^n + 3 (b/q)^n = z`. -/
-theorem image_iff_box (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 7 ≤ n) (z : ℚ) :
+theorem image_iff_box (hA : HypA) {n : ℕ} (hn : 7 ≤ n) (z : ℚ) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔
     ∃ a ∈ Finset.Icc (-(searchBound z : ℤ)) (searchBound z),
     ∃ b ∈ Finset.Icc (-(searchBound z : ℤ)) (searchBound z),
@@ -157,7 +158,7 @@ theorem seven_le_of_threshold {n : ℕ} (hN : (fun x : ℕ => 2 ^ x)^[6] 421 ≤
   (show 7 ≤ 421 by norm_num).trans ((le_iterate_two_pow 6 421).trans hN)
 
 /-- **Uniqueness of the preimage** under I, for odd `n ≥ T_6(421)`. -/
-theorem preimage_unique (hI : FueterPolyaExplicit.Statement) {n : ℕ} (hodd : Odd n)
+theorem preimage_unique (hI : HypI) {n : ℕ} (hodd : Odd n)
     (hN : (fun x : ℕ => 2 ^ x)^[6] 421 ≤ n) {z x y x' y' : ℚ}
     (h : x ^ n + 3 * y ^ n = z) (h' : x' ^ n + 3 * y' ^ n = z) : x = x' ∧ y = y' := by
   have hinj := hI n hodd hN
@@ -167,7 +168,7 @@ theorem preimage_unique (hI : FueterPolyaExplicit.Statement) {n : ℕ} (hodd : O
 /-- **Decoding under A and I.**  For odd `n ≥ T_6(421)`: `z` is a value iff the finite cube
 contains an integer triple `(a, b, q)` with `(a/q)^n + 3 (b/q)^n = z`, and then `(a/q, b/q)` is
 the only preimage of `z`. -/
-theorem decode (hA : AbcInequalityRationals.Statement) (hI : FueterPolyaExplicit.Statement)
+theorem decode (hA : HypA) (hI : HypI)
     {n : ℕ} (hodd : Odd n) (hN : (fun x : ℕ => 2 ^ x)^[6] 421 ≤ n) (z : ℚ) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔
     ∃ a ∈ Finset.Icc (-(searchBound z : ℤ)) (searchBound z),
@@ -189,7 +190,7 @@ theorem decode (hA : AbcInequalityRationals.Statement) (hI : FueterPolyaExplicit
 def searchBound4 (z : ℚ) : ℕ := 243 * (tower 3 126) ^ 4 * (max z.num.natAbs z.den) ^ 5
 
 /-- **Every preimage lies in the box, `n ≥ 4`.** -/
-theorem preimage_in_box_ge_four (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 4 ≤ n)
+theorem preimage_in_box_ge_four (hA : HypA) {n : ℕ} (hn : 4 ≤ n)
     (x y z : ℚ) (h : x ^ n + 3 * y ^ n = z) :
     ∃ a ∈ Finset.Icc (-(searchBound4 z : ℤ)) (searchBound4 z),
     ∃ b ∈ Finset.Icc (-(searchBound4 z : ℤ)) (searchBound4 z),
@@ -207,7 +208,7 @@ theorem preimage_in_box_ge_four (hA : AbcInequalityRationals.Statement) {n : ℕ
     q, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, hx, hy, hcop, hB⟩
 
 /-- **Image membership is a finite search, for every `n ≥ 4`.** -/
-theorem image_iff_box_ge_four (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 4 ≤ n)
+theorem image_iff_box_ge_four (hA : HypA) {n : ℕ} (hn : 4 ≤ n)
     (z : ℚ) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔
     ∃ a ∈ Finset.Icc (-(searchBound4 z : ℤ)) (searchBound4 z),

@@ -4,13 +4,14 @@ Experiment 007, revision 2: the sharpened bound in its real-exponent form
   M^n ≤ 3^(1+ε) · K_j · |u|^ε · max(|u|,v) · M^(3+3ε),     ε = 1/(j+1),  K_j = tower 3 (12j+90),
 
 obtained from the natural-number form of `Decode/Sharp.lean` by taking `(j+1)`-st roots.
-The announced abc statement is an explicit hypothesis.  No `sorry`, no axioms.
+The announced abc statement (since revision 4 `HypA`, see `Decode/Hypotheses.lean`) is an
+explicit hypothesis.  No `sorry`, no axioms.
 -/
 import Decode.Sharp
 
 namespace Decode007
 
-open AbcInequalityRationals.AbcStatement
+open Decode007.Hyp
 
 theorem rpow_pow_eq {x : ℝ} (hx : 0 ≤ x) {t : ℝ} {m k : ℕ} (hk : t * (m : ℝ) = (k : ℝ)) :
     (x ^ t) ^ m = x ^ k := by
@@ -60,7 +61,7 @@ theorem real_form_of_nat_form {j n M K U H : ℕ}
 
 /-- **Sharpened bound, real-exponent form, level `j`, `u ≠ 0`** (integer data):
 `M^n ≤ 3^(1+ε) K_j |u|^ε max(|u|,v) M^(3+3ε)` with `ε = 1/(j+1)`, `K_j = tower 3 (12j+90)`. -/
-theorem sharp_height_bound_real (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_real (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v) (hu : u ≠ 0)
     (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     ((max a.natAbs (max b.natAbs q.natAbs) : ℕ) : ℝ) ^ n ≤
@@ -70,7 +71,7 @@ theorem sharp_height_bound_real (hA : AbcInequalityRationals.Statement) (j : ℕ
   real_form_of_nat_form (sharp_height_bound hA j hn hq hv hu hcop h)
 
 /-- **Sharpened bound, real-exponent form, level `j`, rational data, `z ≠ 0`.** -/
-theorem sharp_height_bound_real_rat (hA : AbcInequalityRationals.Statement) (j : ℕ) {n : ℕ}
+theorem sharp_height_bound_real_rat (hA : HypA) (j : ℕ) {n : ℕ}
     (hn : 2 ≤ n) (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (hz : z ≠ 0) (a b q : ℤ)
     (hq : 0 < q) (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     ((max a.natAbs (max b.natAbs q.natAbs) : ℕ) : ℝ) ^ n ≤

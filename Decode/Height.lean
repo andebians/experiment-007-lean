@@ -1,14 +1,14 @@
 /-
 Experiment 007 audit: the height bound for `x^n + 3 y^n = z` over ℚ from the announced
-abc statement `AbcInequalityRationals.Statement`, used ONLY as an explicit hypothesis.
+abc statement, used ONLY as an explicit hypothesis.  Since revision 4 the hypothesis is `HypA`,
+the restatement of `AbcInequalityRationals.Statement` in `Decode/Hypotheses.lean`.
 No axioms beyond Lean's standard ones, no `sorry`.
 -/
-import Statements.AbcInequalityRationals
-import Statements.FueterPolyaExplicit
+import Decode.Hypotheses
 
 namespace Decode007
 
-open AbcInequalityRationals.AbcStatement
+open Decode007.Hyp
 
 /-- The radical of `m` divides `N` as soon as `m` divides a power of `N`. -/
 theorem naturalRadical_dvd_of_dvd_pow {m N k : ℕ} (hN : N ≠ 0) (hk : k ≠ 0) (h : m ∣ N ^ k) :
@@ -30,7 +30,7 @@ def Abc2 (K : ℝ) : Prop :=
     (c : ℝ) ≤ K * (naturalRadical (a * b * c) : ℝ) ^ (2 : ℕ)
 
 /-- The announced statement at `n = 0` gives `Abc2 (tower 3 90)`. -/
-theorem abc2_of_statement (hA : AbcInequalityRationals.Statement) :
+theorem abc2_of_statement (hA : HypA) :
     Abc2 ((tower 3 90 : ℕ) : ℝ) := by
   intro a b c ha hb hab hsum
   have h0 := hA 0 a b c ha hb hab hsum
@@ -351,7 +351,7 @@ theorem height_bound_int {K : ℝ} (hK : Abc2 K) (hK1 : 1 ≤ K) {n : ℕ} (hn :
     exact main_case hK hK0 (by omega) ha hb hq hu hv hcop' h
 
 /-- **Proposition of experiment 007 (README), integer form, from the announced statement A.** -/
-theorem height_bound_of_abc (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 7 ≤ n)
+theorem height_bound_of_abc (hA : HypA) {n : ℕ} (hn : 7 ≤ n)
     {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v) (hcop : Int.gcd (Int.gcd a b) q = 1)
     (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
     ((max a.natAbs (max b.natAbs q.natAbs) : ℕ) : ℝ) ^ (n - 6) ≤
@@ -362,7 +362,7 @@ theorem height_bound_of_abc (hA : AbcInequalityRationals.Statement) {n : ℕ} (h
 
 /-- **Proposition of experiment 007 (README), rational form.**  `x = a/q`, `y = b/q` with
 `q > 0`, `gcd(a,b,q) = 1`, `z = x^n + 3 y^n` written in lowest terms `z.num / z.den`. -/
-theorem height_bound_rat (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 7 ≤ n)
+theorem height_bound_rat (hA : HypA) {n : ℕ} (hn : 7 ≤ n)
     (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b q : ℤ) (hq : 0 < q)
     (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
     ((max a.natAbs (max b.natAbs q.natAbs) : ℕ) : ℝ) ^ (n - 6) ≤

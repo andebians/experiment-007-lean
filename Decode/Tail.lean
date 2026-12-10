@@ -5,16 +5,17 @@ exponent `n` is so large that `9 · T_3(90) · H(z)² < 2^(n-6)`, every rational
 `{-4, …, 4}` for odd `n` and `{0, 1, 3, 4}` for even `n`.
 
 The hypothesis forces `n > 2^2^90`; the statements are formal consequences, not algorithms.
-The announced statement is an explicit hypothesis.  No `sorry`, no axioms.
+The announced statement (since revision 4 `HypA`, see `Decode/Hypotheses.lean`) is an explicit
+hypothesis.  No `sorry`, no axioms.
 -/
 import Decode.Decoding
 
 namespace Decode007
 
-open AbcInequalityRationals.AbcStatement
+open Decode007.Hyp
 
 /-- **Only trivial preimages for large exponents.** -/
-theorem small_preimage (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n)
+theorem small_preimage (hA : HypA) {n : ℕ} (hn : 6 ≤ n)
     (x y z : ℚ) (h : x ^ n + 3 * y ^ n = z) (hbig : searchBound z < 2 ^ (n - 6)) :
     ∃ s t : ℤ, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = s ∧ y = t := by
   obtain ⟨a, b, q, hq, hx, hy, hcop⟩ := exists_primitive_rep x y
@@ -32,7 +33,7 @@ theorem small_preimage (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6
   · rw [hy, hq1]; simp
 
 /-- **Image for large exponents, as a nine-element search.** -/
-theorem image_iff_small (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n) (z : ℚ)
+theorem image_iff_small (hA : HypA) {n : ℕ} (hn : 6 ≤ n) (z : ℚ)
     (hbig : searchBound z < 2 ^ (n - 6)) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔
     ∃ s t : ℤ, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧
@@ -65,7 +66,7 @@ theorem even_pow_small {n : ℕ} (heven : Even n) (hn0 : n ≠ 0) {s : ℤ}
 
 /-- **Constant tail, odd exponents.**  Under A, for odd `n ≥ 6` with
 `9 · T_3(90) · H(z)² < 2^(n-6)`: `z` is a value of `x^n + 3 y^n` on ℚ² iff `z ∈ {-4, …, 4}`. -/
-theorem image_odd_tail (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n)
+theorem image_odd_tail (hA : HypA) {n : ℕ} (hn : 6 ≤ n)
     (hodd : Odd n) (z : ℚ) (hbig : searchBound z < 2 ^ (n - 6)) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ ∃ m : ℤ, -4 ≤ m ∧ m ≤ 4 ∧ z = m := by
   rw [image_iff_small hA hn z hbig]
@@ -98,7 +99,7 @@ theorem image_odd_tail (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6
 
 /-- **Constant tail, even exponents.**  Under A, for even `n ≥ 6` with
 `9 · T_3(90) · H(z)² < 2^(n-6)`: `z` is a value of `x^n + 3 y^n` on ℚ² iff `z ∈ {0, 1, 3, 4}`. -/
-theorem image_even_tail (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n)
+theorem image_even_tail (hA : HypA) {n : ℕ} (hn : 6 ≤ n)
     (heven : Even n) (z : ℚ) (hbig : searchBound z < 2 ^ (n - 6)) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ (z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4) := by
   have hn0 : n ≠ 0 := by omega
@@ -142,7 +143,7 @@ theorem searchBound_lt {z : ℚ} {L : ℕ} (hL : max z.num.natAbs z.den < 2 ^ L)
 
 /-- **Constant tail, odd exponents, explicit threshold.**  Under A, if `H(z) < 2^L` and `n` is
 odd with `n ≥ 10 + T_2(90) + 2L`, then `z` is a value iff `z ∈ {-4, …, 4}`. -/
-theorem image_odd_tail_explicit (hA : AbcInequalityRationals.Statement) {n L : ℕ}
+theorem image_odd_tail_explicit (hA : HypA) {n L : ℕ}
     (hodd : Odd n) (z : ℚ) (hL : max z.num.natAbs z.den < 2 ^ L)
     (hn : 10 + tower 2 90 + 2 * L ≤ n) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ ∃ m : ℤ, -4 ≤ m ∧ m ≤ 4 ∧ z = m := by
@@ -156,7 +157,7 @@ theorem image_odd_tail_explicit (hA : AbcInequalityRationals.Statement) {n L : �
 
 /-- **Constant tail, even exponents, explicit threshold.**  Under A, if `H(z) < 2^L` and `n` is
 even with `n ≥ 10 + T_2(90) + 2L`, then `z` is a value iff `z ∈ {0, 1, 3, 4}`. -/
-theorem image_even_tail_explicit (hA : AbcInequalityRationals.Statement) {n L : ℕ}
+theorem image_even_tail_explicit (hA : HypA) {n L : ℕ}
     (heven : Even n) (z : ℚ) (hL : max z.num.natAbs z.den < 2 ^ L)
     (hn : 10 + tower 2 90 + 2 * L ≤ n) :
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ (z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4) := by
@@ -178,7 +179,7 @@ value.) -/
 
 /-- **Uniqueness in the tail, under A alone.**  For odd `n ≥ 6` with
 `9 · T_3(90) · H(z)² < 2^(n-6)`, two preimages of `z` coincide.  Hypothesis I is not used. -/
-theorem preimage_unique_tail (hA : AbcInequalityRationals.Statement) {n : ℕ} (hn : 6 ≤ n)
+theorem preimage_unique_tail (hA : HypA) {n : ℕ} (hn : 6 ≤ n)
     (hodd : Odd n) (z : ℚ) (hbig : searchBound z < 2 ^ (n - 6)) (x y x' y' : ℚ)
     (h : x ^ n + 3 * y ^ n = z) (h' : x' ^ n + 3 * y' ^ n = z) : x = x' ∧ y = y' := by
   obtain ⟨s, t, hs, ht, rfl, rfl⟩ := small_preimage hA hn x y z h hbig
@@ -193,7 +194,7 @@ theorem preimage_unique_tail (hA : AbcInequalityRationals.Statement) {n : ℕ} (
 
 /-- **Uniqueness in the tail, explicit threshold.**  Under A alone, if `H(z) < 2^L` and `n` is
 odd with `n ≥ 10 + T_2(90) + 2L`, then two preimages of `z` coincide. -/
-theorem preimage_unique_tail_explicit (hA : AbcInequalityRationals.Statement) {n L : ℕ}
+theorem preimage_unique_tail_explicit (hA : HypA) {n L : ℕ}
     (hodd : Odd n) (z : ℚ) (hL : max z.num.natAbs z.den < 2 ^ L)
     (hn : 10 + tower 2 90 + 2 * L ≤ n) (x y x' y' : ℚ)
     (h : x ^ n + 3 * y ^ n = z) (h' : x' ^ n + 3 * y' ^ n = z) : x = x' ∧ y = y' := by
@@ -212,7 +213,7 @@ A formal inequality only: the hypothesis forces `n > 2^2^90 / lam`. -/
 
 /-- If `H(z) < 2^L` and `(n - 6) · lam ≥ 4 + T_2(90) + 2L`, then every primitive representation
 `(a, b, q)` of a preimage of `z` has `max(|a|, |b|, q) < 2^lam`. -/
-theorem preimage_lt_two_pow (hA : AbcInequalityRationals.Statement) {n L lam : ℕ}
+theorem preimage_lt_two_pow (hA : HypA) {n L lam : ℕ}
     (x y z : ℚ) (h : x ^ n + 3 * y ^ n = z) (hL : max z.num.natAbs z.den < 2 ^ L)
     (hprom : 4 + tower 2 90 + 2 * L ≤ (n - 6) * lam)
     (a b q : ℤ) (hq : 0 < q) (hx : x = a / q) (hy : y = b / q)

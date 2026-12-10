@@ -1,0 +1,19 @@
+all assertions passed
+  main: 42980
+  a0: 2450
+  b0: 2450
+  u0: 35
+  noncoprime: 38332
+  neg: 34685
+  odd: 20535
+  even: 27380
+  G_nontrivial: 102675
+  tight: (0.3333333333333333, 3, 0, -1, 1, 1, 1)
+  P: 2209
+  T: 39
+  E: 1785
+  E2: 21578
+  U: 27210
+  N2: 183
+  note: S1 at u = 0 would read 1 <= 0; S2 is the form valid for all u
+  note: for n = 1 the 3-adic step fails, e.g. (a,b,q) = (-3,1,1) gives z = 0
