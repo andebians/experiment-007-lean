@@ -393,6 +393,65 @@ theorem image_even_formal {n L : ℕ} (heven : Even n) (hsmall : 3 * Kf 0 < 2 ^ 
     (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ (z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4) :=
   image_even_explicit (abcMax_formal 0) heven hsmall hn z hL
 
+/-- **Bounded-height location, unconditional, level `j`:** for `3·Kf j < 2^n` and
+`(L + 5)(j + 2) ≤ n (j + 1)`, every preimage of a `z` with `H(z) < 2^L` lies in `{-1,0,1}²`. -/
+theorem small_preimage_formal_j (j : ℕ) {n L : ℕ} (hsmall : 3 * Kf j < 2 ^ n)
+    (hn : (L + 5) * (j + 2) ≤ n * (j + 1)) (x y z : ℚ) (h : x ^ n + 3 * y ^ n = z)
+    (hL : max z.num.natAbs z.den < 2 ^ L) :
+    ∃ s t : ℤ, (s = -1 ∨ s = 0 ∨ s = 1) ∧ (t = -1 ∨ t = 0 ∨ t = 1) ∧ x = s ∧ y = t :=
+  small_preimage_explicit_j (abcMax_formal j) hsmall hn x y z h hL
+
+/-- **Bounded-height image, unconditional, level `j`, odd `n`:** the value set is
+`{-4, …, 4}`. -/
+theorem image_odd_formal_j (j : ℕ) {n L : ℕ} (hodd : Odd n) (hsmall : 3 * Kf j < 2 ^ n)
+    (hn : (L + 5) * (j + 2) ≤ n * (j + 1)) (z : ℚ) (hL : max z.num.natAbs z.den < 2 ^ L) :
+    (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ ∃ m : ℤ, -4 ≤ m ∧ m ≤ 4 ∧ z = m :=
+  image_odd_explicit_j (abcMax_formal j) hodd hsmall hn z hL
+
+/-- **Bounded-height image, unconditional, level `j`, even `n`:** the value set is
+`{0, 1, 3, 4}`. -/
+theorem image_even_formal_j (j : ℕ) {n L : ℕ} (heven : Even n) (hsmall : 3 * Kf j < 2 ^ n)
+    (hn : (L + 5) * (j + 2) ≤ n * (j + 1)) (z : ℚ) (hL : max z.num.natAbs z.den < 2 ^ L) :
+    (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ (z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4) :=
+  image_even_explicit_j (abcMax_formal j) heven hsmall hn z hL
+
+/-- **Main case `a, b, u ≠ 0`, unconditional, level `j`:** the separate bounds for the
+numerator and the denominator in the first branch, or the second branch. -/
+theorem maxform_main_case_formal (j : ℕ) {n : ℕ} (hn : 1 ≤ n) {a b q u v : ℤ}
+    (ha : a ≠ 0) (hb : b ≠ 0) (hq : 0 < q) (hu : u ≠ 0)
+    (hcop : Nat.gcd (Nat.gcd a.natAbs b.natAbs) q.natAbs = 1)
+    (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
+    ((a.natAbs ^ n ≤ 3 * Kf j * u.natAbs ∧ b.natAbs ^ n ≤ Kf j * u.natAbs ∧
+        q.natAbs ^ n ≤ 3 * Kf j * v.natAbs) ∧
+      (3 * Kf j < 2 ^ n → a.natAbs ^ n ≤ u.natAbs ∧ b.natAbs ^ n ≤ u.natAbs ∧
+        q.natAbs ^ n ≤ 4 * v.natAbs)) ∨
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
+      3 ^ (j + 2) * (u.natAbs * (max u.natAbs v.natAbs) ^ (j + 1)) *
+        (max a.natAbs (max b.natAbs q.natAbs)) ^ (3 * j + 6) :=
+  maxform_main_case (abcMax_formal j) hn ha hb hq hu hcop h
+
+/-- **Maximum form, all cases, unconditional, level `j`:** `M^n ≤ 3·Kf j·H`, or
+`M^(n(j+1)) ≤ 3^(j+2)·|u|·H^(j+1)·M^(3j+6)`. -/
+theorem maxform_bound_formal (j : ℕ) {n : ℕ} (hn : 2 ≤ n) {a b q u v : ℤ} (hq : 0 < q)
+    (hv : 0 < v) (hcop : Int.gcd (Int.gcd a b) q = 1)
+    (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤ 3 * Kf j * max u.natAbs v.natAbs ∨
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
+      3 ^ (j + 2) * (u.natAbs * (max u.natAbs v.natAbs) ^ (j + 1)) *
+        (max a.natAbs (max b.natAbs q.natAbs)) ^ (3 * j + 6) :=
+  maxform_bound (abcMax_formal j) (one_le_Kf j) hn hq hv hcop h
+
+/-- **Maximum form for large exponents, unconditional, level `j`** (`3·Kf j < 2^n`):
+`M^n ≤ 4·H`, or `M^(n(j+1)) ≤ 3^(j+2)·|u|·H^(j+1)·M^(3j+6)`. -/
+theorem maxform_bound_large_n_formal (j : ℕ) {n : ℕ} (hn : 2 ≤ n) (hsmall : 3 * Kf j < 2 ^ n)
+    {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v) (hcop : Int.gcd (Int.gcd a b) q = 1)
+    (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤ 4 * max u.natAbs v.natAbs ∨
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1)) ≤
+      3 ^ (j + 2) * (u.natAbs * (max u.natAbs v.natAbs) ^ (j + 1)) *
+        (max a.natAbs (max b.natAbs q.natAbs)) ^ (3 * j + 6) :=
+  maxform_bound_large_n (abcMax_formal j) hn hsmall hq hv hcop h
+
 /-- For every `m ≥ 24` and `n ≥ tower 6 m`: `3·Kf 0 < 2^n` (the argument `m` is kept as a
 variable, so that no large literal is ever evaluated). -/
 theorem small_of_tower {m n : ℕ} (hm : 24 ≤ m) (hN : tower 6 m ≤ n) : 3 * Kf 0 < 2 ^ n := by

@@ -57,6 +57,9 @@ import Decode5OAI
 #print axioms Decode007.preimage_unique_explicit_j
 #print axioms Decode007.image_odd_explicit
 #print axioms Decode007.image_even_explicit
+#print axioms Decode007.explicit_j_bounds
+#print axioms Decode007.image_odd_explicit_j
+#print axioms Decode007.image_even_explicit_j
 #print axioms Decode007.half_value
 #print axioms Decode007.half_height
 #print axioms Decode007.threshold_lower_bound
@@ -101,6 +104,12 @@ import Decode5OAI
 #print axioms Decode007.Formal.preimage_unique_formal_j
 #print axioms Decode007.Formal.image_odd_formal
 #print axioms Decode007.Formal.image_even_formal
+#print axioms Decode007.Formal.small_preimage_formal_j
+#print axioms Decode007.Formal.image_odd_formal_j
+#print axioms Decode007.Formal.image_even_formal_j
+#print axioms Decode007.Formal.maxform_main_case_formal
+#print axioms Decode007.Formal.maxform_bound_formal
+#print axioms Decode007.Formal.maxform_bound_large_n_formal
 #print axioms Decode007.Formal.small_of_tower
 #print axioms Decode007.Formal.small_of_threshold
 #print axioms Decode007.Formal.injective_low_height_formal

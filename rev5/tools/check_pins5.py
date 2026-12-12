@@ -5,8 +5,9 @@
 
 * every package of rev5/lake-manifest.json is checked out in rev5/.lake/packages at the pinned
   commit;
-* every file listed in tools/oai_manifest.sha256 is present under oai/ (prefix lean/ removed) with
-  the SHA-256 sum of the manifest, and oai/ contains no other Lean file;
+* every file listed in tools/oai_manifest.sha256 (and, if the environment variable OAI_FOUR is 1,
+  in tools/oai_four_manifest.sha256) is present under oai/ (prefix lean/ removed) with the SHA-256
+  sum of the manifest, and oai/ contains no other Lean file;
 * the six proof files of revision 4 that the library `Decode` compiles from the parent directory
   are listed with their SHA-256 sums (they are not changed by revision 5).
 Exit status 1 on any problem.
@@ -41,7 +42,13 @@ def main():
         print("%-20s %s %s" % (p["name"], head, "= manifest" if ok else "!= manifest " + p["rev"]))
     listed = set()
     nbad = 0
-    for line in open(os.path.join(HERE, "tools", "oai_manifest.sha256"), encoding="utf-8"):
+    names = ["oai_manifest.sha256"]
+    if os.environ.get("OAI_FOUR") == "1":
+        names.append("oai_four_manifest.sha256")
+    lines = []
+    for name in names:
+        lines += open(os.path.join(HERE, "tools", name), encoding="utf-8").read().splitlines()
+    for line in lines:
         digest, rel = line.split()
         local = rel[len("lean/"):] if rel.startswith("lean/") else rel
         listed.add(local)

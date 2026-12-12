@@ -21,6 +21,13 @@ Libraries:
 * `Decode5OAI`: discharges `AbcMax j K` (and with it the multiplicative `AbcPow j K` of
   revision 4) with the theorem `log_radical_bound` of that closure, and states the
   unconditional consequences.
+
+With `OAI_FOUR=1`, `tools/fetch_oai.sh` also places in `oai/` the 385 further files of the closure
+of `OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException` (850 files in all), checked against
+`tools/oai_four_manifest.sha256`; the library `OAI` (all files `OAI.*` in `oai/`) then contains
+them too.  `AuditFour.lean` (not a library) prints the axioms of the two theorems of that module,
+and `ComparatorChallengesFour` is the corresponding challenge file.  `verify.sh` uses them in
+step 10, only with `OAI_FOUR=1`.
 -/
 
 package decode007rev5 where
@@ -60,3 +67,10 @@ Not imported by any library of this package. -/
 lean_lib ComparatorChallenges where
   srcDir := "oai"
   roots := #[`ComparatorChallenges.EffectiveABC]
+
+/-- OpenAI's challenge file for the four-term theorem (statement with `sorry`), fetched only with
+`OAI_FOUR=1` and used only by `tools/compare_challenge.py --four`.  Not imported by any library of
+this package. -/
+lean_lib ComparatorChallengesFour where
+  srcDir := "oai"
+  roots := #[`ComparatorChallenges.MinimalFourTermException]

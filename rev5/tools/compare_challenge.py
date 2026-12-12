@@ -2,6 +2,13 @@
 """Statement-level comparison of OpenAI's effective abc theorem with its challenge file.
 
     python3 tools/compare_challenge.py OUTDIR
+    python3 tools/compare_challenge.py --four OUTDIR
+
+With --four the same check is made for the four-term theorem `minimal_four_term_exception`
+(solution module `OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException`, challenge file
+`ComparatorChallenges/MinimalFourTermException.lean`, fetched only with OAI_FOUR=1): the 55
+definitions of the challenge file (its instances are not named and are not printed) and the type
+of its one theorem.
 
 OpenAI's repository states the theorems of `OAI.NumberTheory.ABC.Effective.Main` a second time,
 with `sorry` proofs, in `ComparatorChallenges/EffectiveABC.lean`; its comparator (which needs
@@ -26,21 +33,49 @@ MODULES = {"solution": "OAI.NumberTheory.ABC.Effective.Main",
            "challenge": "ComparatorChallenges.EffectiveABC"}
 
 
-def source(module):
+V = "OAI.NumberTheory.Vojta"
+T = "OAI.NumberTheory.Transcendence"
+F4 = V + ".Unbounded.Four"
+DEFS_FOUR = (
+    [V + ".normalizedLogDiscriminant", V + ".Unbounded.cost", V + ".Unbounded.radical",
+     T + ".qbar", T + ".Arith.jointDegree", T + ".Arith.projectiveHeight"]
+    + [T + ".Effective." + d for d in [
+        "RatCode", "decodeRat", "AlgCode", "ComplexCode", "decodeCoeff", "AlgCode.describes",
+        "decodeAlg", "mkAlgComplex", "decodeComplex", "PolyCode", "decodePoly"]]
+    + [F4 + "." + d for d in [
+        "AlgebraicNumbers", "K", "dataK", "toQbar", "Poly", "coords", "U", "locus", "PlaneCurve",
+        "Curve", "Curve.m", "Curve.ideal", "Curve.CoordRing", "Curve.Fn",
+        "Curve.coordinateFractionField", "Curve.\u03c7", "Curve.f", "Place", "Divisor", "deg",
+        "space", "ell", "genus", "marks", "Num", "hgt", "rad", "Curve.g", "Curve.r", "Box", "bad",
+        "exceptional", "equation", "Closed", "Estimate", "Forced", "Smallest", "CanCompute"]])
+THMS_FOUR = [V + ".Unbounded.minimal_four_term_exception"]
+MODULES_FOUR = {"solution": "OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException",
+                "challenge": "ComparatorChallenges.MinimalFourTermException"}
+
+
+def source(module, defs, thms):
     lines = ["import " + module, "set_option pp.all true", "set_option format.width 120"]
-    lines += ["#print %s.%s" % (NS, d) for d in DEFS]
-    lines += ["#check @%s.%s" % (NS, t) for t in THMS]
+    lines += ["#print %s" % d for d in defs]
+    lines += ["#check @%s" % t for t in thms]
     return "\n".join(lines) + "\n"
 
 
 def main():
-    out = sys.argv[1]
+    args = sys.argv[1:]
+    if args and args[0] == "--four":
+        defs, thms, modules = DEFS_FOUR, THMS_FOUR, MODULES_FOUR
+        args = args[1:]
+    else:
+        defs = ["%s.%s" % (NS, d) for d in DEFS]
+        thms = ["%s.%s" % (NS, t) for t in THMS]
+        modules = MODULES
+    out = args[0]
     os.makedirs(out, exist_ok=True)
     texts = {}
-    for key, module in MODULES.items():
+    for key, module in modules.items():
         path = os.path.join(out, "Print_%s.lean" % key)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(source(module))
+            f.write(source(module, defs, thms))
         r = subprocess.run(["lake", "env", "lean", path], capture_output=True, text=True)
         texts[key] = r.stdout + r.stderr
         with open(os.path.join(out, "print_%s.txt" % key), "w", encoding="utf-8") as f:
@@ -57,7 +92,7 @@ def main():
         print("the printed statements differ")
         return 1
     print("challenge and solution print identical statements (%d definitions, %d theorems, "
-          "%d lines; the outputs are in OUTDIR)" % (len(DEFS), len(THMS),
+          "%d lines; the outputs are in OUTDIR)" % (len(defs), len(thms),
                                                          len(texts["solution"].splitlines())))
     return 0
 

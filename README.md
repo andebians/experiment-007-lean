@@ -7,8 +7,10 @@ certxiv:2612.00058).  Revision 4 of the note (10 December 2026) refers to it.
 
 **Revision 5 (12 December 2026)** adds the subdirectory [`rev5/`](rev5/README.md), a separate Lake
 package with its own toolchain (Lean 4.34.1).  It derives bounds without hypothesis (A) from the
-formal effective abc theorem `log_radical_bound` that OpenAI released on 11 December 2026 in
-[openai/math](https://github.com/openai/math), and checks them with its own `rev5/verify.sh`.
+formal effective abc theorem `log_radical_bound` that OpenAI released on 12 December 2026 in
+[openai/math](https://github.com/openai/math), and checks them with its own `rev5/verify.sh`;
+with `OAI_FOUR=1` the script also compiles and checks two Lean theorems of that repository on
+four-term equations, which the note uses in a hand-checked argument on hypothesis (I).
 Everything below describes the root package of revisions 2 to 4, which revision 5 does not
 change.
 

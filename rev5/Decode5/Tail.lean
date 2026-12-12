@@ -311,6 +311,43 @@ theorem image_even_explicit {K : ℕ} (hK : AbcMax 0 K) {n L : ℕ} (heven : Eve
       _ ≤ 2 ^ (n - 6) := Nat.pow_le_pow_right (by norm_num) (by omega)
   exact image_even_tail_max hK (by omega) heven hsmall z h4 hj
 
+/-- The two inequalities that the level-`j` statements need, from `H(z) < 2^L` and
+`(L + 5)(j + 2) ≤ n (j + 1)` (as in the proof of `small_preimage_explicit_j`). -/
+theorem explicit_j_bounds {j n L : ℕ} (hn : (L + 5) * (j + 2) ≤ n * (j + 1)) (z : ℚ)
+    (hL : max z.num.natAbs z.den < 2 ^ L) :
+    2 ≤ n ∧ 4 * max z.num.natAbs z.den < 2 ^ n ∧
+      3 ^ (j + 2) * (max z.num.natAbs z.den) ^ (j + 2) < 2 ^ (n * (j + 1) - (3 * j + 6)) := by
+  have hnL : L + 5 ≤ n := by
+    by_contra hcon
+    have h1 : n * (j + 1) ≤ (L + 4) * (j + 1) := Nat.mul_le_mul_right _ (by omega)
+    have h2 : (L + 4) * (j + 1) < (L + 5) * (j + 2) := by nlinarith
+    omega
+  have h4 : 4 * max z.num.natAbs z.den < 2 ^ n :=
+    lt_of_lt_of_le (four_mul_lt hL) (Nat.pow_le_pow_right (by norm_num) (by omega))
+  have hexp : (L + 2) * (j + 2) ≤ n * (j + 1) - (3 * j + 6) := by
+    have e : (L + 5) * (j + 2) = (L + 2) * (j + 2) + (3 * j + 6) := by ring
+    omega
+  exact ⟨by omega, h4,
+    lt_of_lt_of_le (three_pow_lt hL) (Nat.pow_le_pow_right (by norm_num) hexp)⟩
+
+/-- **Bounded-height image, level `j`, odd `n`:** for `3K < 2^n` and
+`(L + 5)(j + 2) ≤ n (j + 1)`, a `z` with `H(z) < 2^L` is a value iff `z ∈ {-4, …, 4}`. -/
+theorem image_odd_explicit_j {j K : ℕ} (hK : AbcMax j K) {n L : ℕ} (hodd : Odd n)
+    (hsmall : 3 * K < 2 ^ n) (hn : (L + 5) * (j + 2) ≤ n * (j + 1)) (z : ℚ)
+    (hL : max z.num.natAbs z.den < 2 ^ L) :
+    (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ ∃ m : ℤ, -4 ≤ m ∧ m ≤ 4 ∧ z = m := by
+  obtain ⟨hn2, h4, hj⟩ := explicit_j_bounds hn z hL
+  exact image_odd_tail_max hK hn2 hodd hsmall z h4 hj
+
+/-- **Bounded-height image, level `j`, even `n`:** for `3K < 2^n` and
+`(L + 5)(j + 2) ≤ n (j + 1)`, a `z` with `H(z) < 2^L` is a value iff `z ∈ {0, 1, 3, 4}`. -/
+theorem image_even_explicit_j {j K : ℕ} (hK : AbcMax j K) {n L : ℕ} (heven : Even n)
+    (hsmall : 3 * K < 2 ^ n) (hn : (L + 5) * (j + 2) ≤ n * (j + 1)) (z : ℚ)
+    (hL : max z.num.natAbs z.den < 2 ^ L) :
+    (∃ x y : ℚ, x ^ n + 3 * y ^ n = z) ↔ (z = 0 ∨ z = 1 ∨ z = 3 ∨ z = 4) := by
+  obtain ⟨hn2, h4, hj⟩ := explicit_j_bounds hn z hL
+  exact image_even_tail_max hK hn2 heven hsmall z h4 hj
+
 /-! ### The lower bound: the threshold is at least `L + 2`
 
 `x = y = 1/2` gives `z = 2^(2-n)`, of height `2^(n-2)`, with a preimage outside `{-1,0,1}²`.  So

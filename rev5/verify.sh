@@ -4,9 +4,12 @@
 #   ./verify.sh                fetches the pinned files of openai/math and the Mathlib build cache
 #                              (network needed), then builds and checks everything
 #   SKIP_FETCH=1 ./verify.sh   uses oai/ and .lake/packages as they are (both are still checked)
-#   OAI_REPLAY=1 ./verify.sh   additionally replays the 569 modules of openai/math through the
-#                              kernel (about 11 minutes and 28 GB of memory on the machine of the
-#                              recorded run)
+#   OAI_REPLAY=1 ./verify.sh   additionally replays the modules of openai/math through the kernel
+#   OAI_FOUR=1 ./verify.sh     also fetches and compiles the closure of OpenAI's four-term theorem
+#                              (850 files, 385 more than the closure of the abc theorem) and checks
+#                              it in step 10
+# The variables can be combined.  The recorded runs and their times and memory are described in
+# logs/README.md.
 #
 # This subproject has its own toolchain (Lean 4.34.1, the version of openai/math) and does not
 # change the root package of the repository (Lean 4.33.1, default target Decode).  Success
@@ -28,8 +31,12 @@
 #      (tools/compare_challenge.py; the challenge file itself uses sorry and is built only here)
 #   8  kernel replay (leanchecker) of the ten compiled modules of Decode, Decode5 and Decode5OAI
 #      that hold declarations, one module at a time (a name is a prefix for leanchecker)
-#   9  only with OAI_REPLAY=1: kernel replay of all modules of the library OAI
-# The outputs of steps 5 to 9 are kept in logs/run/ (not under version control).  At most
+#   9  only with OAI_REPLAY=1: kernel replay of all modules of the library OAI (569, or 954 with
+#      OAI_FOUR=1)
+#  10  only with OAI_FOUR=1: the axioms of minimal_four_term_exception and curve_degree_bound
+#      (AuditFour.lean), and the comparison of the four-term challenge file with the solution
+#      module (tools/compare_challenge.py --four)
+# The outputs of steps 5 to 10 are kept in logs/run/ (not under version control).  At most
 # LEAN_NUM_THREADS threads are used (default 4).
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -60,11 +67,12 @@ lake --version
 lean --version
 
 echo "== sources (sha256) =="
-sha256 lean-toolchain lakefile.lean lake-manifest.json $SRC Audit5.lean verify.sh tools/*.py \
-  tools/*.sh tools/oai_manifest.sha256 code/*.py expected/*.txt
+sha256 lean-toolchain lakefile.lean lake-manifest.json $SRC Audit5.lean AuditFour.lean verify.sh \
+  tools/*.py tools/*.sh tools/oai_manifest.sha256 tools/oai_four_manifest.sha256 code/*.py \
+  expected/*.txt
 
 echo "== 1. scan for forbidden constructs =="
-python3 ../tools/scan_forbidden.py $SRC Audit5.lean ||
+python3 ../tools/scan_forbidden.py $SRC Audit5.lean AuditFour.lean ||
   stop "a Lean source contains a forbidden construct"
 
 echo "== 2. generated file Audit5.lean =="
@@ -126,6 +134,30 @@ if [ "${OAI_REPLAY:-0}" = "1" ]; then
     { tail -20 "$RUN/leanchecker_oai.txt"; stop "the kernel replay of OAI did not succeed"; }
   echo "$(grep -c '^replaying' "$RUN/leanchecker_oai.txt") modules replayed"
   echo "leanchecker OAI: OK"
+fi
+
+if [ "${OAI_FOUR:-0}" = "1" ]; then
+  echo "== 10. OpenAI's four-term theorem (AuditFour.lean, challenge file) =="
+  lake env lean AuditFour.lean > "$RUN/axioms_four.txt" 2>&1 ||
+    { cat "$RUN/axioms_four.txt"; stop "AuditFour.lean failed"; }
+  cat "$RUN/axioms_four.txt"
+  python3 - "$RUN/axioms_four.txt" <<'PYEOF2' || stop "unexpected axioms of the four-term theorems"
+import re, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+ok = {"propext", "Classical.choice", "Quot.sound"}
+for name in ["OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception",
+             "OAI.NumberTheory.Vojta.Unbounded.Four.curve_degree_bound"]:
+    m = re.search(r"'%s' depends on axioms: \[([^\]]*)\]" % re.escape(name), text)
+    axioms = {a.strip() for a in m.group(1).split(",")} if m else None
+    if axioms is None or not axioms <= ok:
+        print("%s: axioms %s" % (name, axioms))
+        sys.exit(1)
+    print("%s: axioms within [propext, Classical.choice, Quot.sound]" % name)
+PYEOF2
+  lake build ComparatorChallengesFour > "$RUN/build_challenge_four.txt" 2>&1 ||
+    { cat "$RUN/build_challenge_four.txt"; stop "the four-term challenge file does not build"; }
+  python3 tools/compare_challenge.py --four "$RUN/compare_challenge_four" ||
+    stop "the statements of the four-term challenge file and the solution module differ"
 fi
 date -u +"%Y-%m-%dT%H:%M:%SZ"
 echo "== done: all checks passed =="
