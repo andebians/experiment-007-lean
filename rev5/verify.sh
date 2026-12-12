@@ -23,7 +23,8 @@
 #      (unless SKIP_FETCH=1) and the pins (tools/check_pins5.py)
 #   5  lake build Decode Decode5 OAI Decode5OAI: the revision-4 proof files compiled with this
 #      toolchain, the new libraries, and the closure of OpenAI's theorem; the output must not
-#      mention sorry or an error (../tools/check_build_log.py)
+#      mention sorry or an error, except in the name of a module that was built without any
+#      message (tools/check_build_log5.py)
 #   6  axiom report (Audit5.lean): every theorem of Decode5 and Decode5OAI depends on a subset of
 #      propext, Classical.choice, Quot.sound (../tools/check_axioms.py), and so does OpenAI's
 #      theorem log_radical_bound
@@ -98,7 +99,7 @@ lake build Decode Decode5 OAI Decode5OAI > "$RUN/build.txt" 2>&1 ||
   { tail -50 "$RUN/build.txt"; stop "lake build failed"; }
 grep -v '^✔' "$RUN/build.txt" || true
 echo "($(grep -c '^✔' "$RUN/build.txt") lines 'Built ...' omitted; full output in $RUN/build.txt)"
-python3 ../tools/check_build_log.py "$RUN/build.txt" ||
+python3 tools/check_build_log5.py "$RUN/build.txt" ||
   stop "the output of lake build mentions sorry or an error"
 
 echo "== 6. axiom report (Audit5.lean) =="

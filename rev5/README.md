@@ -93,7 +93,10 @@ theorems checked in step 10; no human has reviewed the proofs of any of these Le
    configuration); `lake exe cache get`; `tools/check_pins5.py` checks the pins;
 5. `lake build Decode Decode5 OAI Decode5OAI` (the revision-4 files compiled with this
    toolchain, the new libraries, OpenAI's closure, which with `OAI_FOUR=1` contains the four-term
-   closure too); the output must mention neither `sorry` nor an error;
+   closure too); the output must mention neither `sorry` nor an error
+   (`tools/check_build_log5.py`; a line of Lake that reports a module built without any message
+   is exempt, since it can contain these words only in the module name, as for OpenAI's module
+   `…FiniteObstruction.ErrorBounds`);
 6. the axiom report `Audit5.lean` (every theorem of `Decode5` and `Decode5OAI`, and
    `log_radical_bound`), checked by `../tools/check_axioms.py`;
 7. `tools/compare_challenge.py`: OpenAI's challenge file `ComparatorChallenges/EffectiveABC.lean`
