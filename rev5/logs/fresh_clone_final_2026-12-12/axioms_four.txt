@@ -1,0 +1,17 @@
+OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception : (∀ (c : ℝ),
+    1 < c → OAI.NumberTheory.Vojta.Unbounded.Four.Smallest c) ∧
+  OAI.NumberTheory.Vojta.Unbounded.Four.CanCompute OAI.NumberTheory.Vojta.Unbounded.Four.toQbar
+    OAI.NumberTheory.Vojta.Unbounded.Four.bad
+OAI.NumberTheory.Vojta.Unbounded.Four.curve_degree_bound : OAI.NumberTheory.Vojta.Unbounded.Four.DegreeBound fun n =>
+  OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.exceptionalDegree 3 4
+    (OAI.NumberTheory.Vojta.Unbounded.HigherAbc.prec 3 n)
+def OAI.NumberTheory.Vojta.Unbounded.Four.DegreeBound : (ℕ → ℕ) → Prop :=
+fun D =>
+  Computable D ∧
+    ∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (c : ℝ), 1 + 1 / ↑n ≤ c → ∀ p ∈ OAI.NumberTheory.Vojta.Unbounded.Four.bad c, MvPolynomial.totalDegree p ≤ D n
+'OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Vojta.Unbounded.Four.curve_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

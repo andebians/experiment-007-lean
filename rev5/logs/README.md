@@ -79,5 +79,26 @@ the line that reports the module `…FiniteObstruction.ErrorBounds` as built. Co
 `tools/check_build_log5.py`, which exempts exactly the lines of modules built without any message,
 and prints them. The logs of that first run are not kept.
 
-Later commits of this repository change only documentation and logs; `git diff 9c1ccc9 -- rev5`
-shows which files.
+The next commit, `b091ecf`, changed `tools/compare_challenge.py` and `Decode5OAI.lean`; it was
+checked by the run of the next section.
+
+## The same run at commit `b091ecf` (12 December 2026)
+
+After the second reading of the review, commit `b091ecf4717760ae0fb43c9f8673895018ae0b1f` extended
+the comparison of step 10 to the six instances of the four-term challenge file and added two
+theorems to `Decode5OAI.lean`. The repository was cloned at this commit into an empty directory,
+and `rev5/verify.sh` was run there exactly as for the run at `9c1ccc9` (new empty Mathlib cache
+directory, `OAI_FOUR=1`, `OAI_REPLAY=1`). It fetched and checked the 959 pinned files, downloaded
+8,908 prebuilt Mathlib files, compiled everything from source, and ran all ten checks. It ended
+with `== done: all checks passed ==` and exit status 0. The run took from 22:56:53 to 23:13:05 (971.65
+seconds of wall-clock time, with `LEAN_NUM_THREADS=4`), on the same machine; the maximum resident
+set size reported by `/usr/bin/time -l` was 15,413,723,136 bytes.
+
+The files are in `fresh_clone_final_2026-12-12/`, with the same names and meanings as for the run
+at `9c1ccc9`, except that `clone.txt` gives the time 22:56:53, that `axioms_report5.txt` covers the
+104 theorems of `Decode5` and `Decode5OAI` at this commit, and that step 10 of `verify.log` reports
+the comparison of 55 definitions, 6 instances and 1 theorem. As before, `tools/check_build_log5.py` exempted and printed one line, line 546 of `build.txt`, for the module `…FiniteObstruction.ErrorBounds` (line 64 of `verify.log`). The outputs of the
+comparisons (steps 7 and 10) are again not kept.
+
+This is the run that checks the files of the final state. Later commits of this repository
+change only logs and documentation; `git diff b091ecf -- rev5` shows which files.
