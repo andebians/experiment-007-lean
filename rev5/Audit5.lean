@@ -92,6 +92,8 @@ import Decode5OAI
 #print axioms Decode007.Formal.abcMax_theoremA_of_le
 #print axioms Decode007.Formal.eps_one_real_theoremA
 #print axioms Decode007.Formal.maxform_cancelled_formal
+#print axioms Decode007.Formal.maxform_cancelled_large_n_formal
+#print axioms Decode007.Formal.maxform_cancelled_rat_formal
 #print axioms Decode007.Formal.maxform_large_height_formal
 #print axioms Decode007.Formal.eps_one_large_n_formal
 #print axioms Decode007.Formal.six_formal

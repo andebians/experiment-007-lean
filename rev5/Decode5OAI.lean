@@ -301,6 +301,26 @@ theorem maxform_cancelled_formal (j : ℕ) {n : ℕ} (hn : 2 ≤ n)
       3 ^ (j + 2) * (max u.natAbs v.natAbs) ^ (j + 2) :=
   maxform_cancelled (abcMax_formal j) (one_le_Kf j) hn hq hv hcop h
 
+/-- **Level `j`, large exponents, unconditional** (`3·Kf j < 2^n`):
+`M^n ≤ 4·H` or `M^(n(j+1)-(3j+6)) ≤ 3^(j+2)·H^(j+2)`. -/
+theorem maxform_cancelled_large_n_formal (j : ℕ) {n : ℕ} (hn : 2 ≤ n)
+    (hsmall : 3 * Kf j < 2 ^ n) {a b q u v : ℤ} (hq : 0 < q) (hv : 0 < v)
+    (hcop : Int.gcd (Int.gcd a b) q = 1) (h : v * (a ^ n + 3 * b ^ n) = u * q ^ n) :
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤ 4 * max u.natAbs v.natAbs ∨
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1) - (3 * j + 6)) ≤
+      3 ^ (j + 2) * (max u.natAbs v.natAbs) ^ (j + 2) :=
+  maxform_cancelled_large_n (abcMax_formal j) hn hsmall hq hv hcop h
+
+/-- **Level `j`, rational form, unconditional:** for `x = a/q`, `y = b/q` in lowest terms and
+`z = x^n + 3y^n`, `M^n ≤ 3·Kf j·H(z)` or `M^(n(j+1)-(3j+6)) ≤ 3^(j+2)·H(z)^(j+2)`. -/
+theorem maxform_cancelled_rat_formal (j : ℕ) {n : ℕ} (hn : 2 ≤ n)
+    (x y z : ℚ) (hxyz : x ^ n + 3 * y ^ n = z) (a b q : ℤ) (hq : 0 < q)
+    (hx : x = a / q) (hy : y = b / q) (hcop : Int.gcd (Int.gcd a b) q = 1) :
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ n ≤ 3 * Kf j * max z.num.natAbs z.den ∨
+    (max a.natAbs (max b.natAbs q.natAbs)) ^ (n * (j + 1) - (3 * j + 6)) ≤
+      3 ^ (j + 2) * (max z.num.natAbs z.den) ^ (j + 2) :=
+  maxform_cancelled_rat (abcMax_formal j) (one_le_Kf j) hn x y z hxyz a b q hq hx hy hcop
+
 /-- **Level `j`, large heights, unconditional:** with `d = n(j+1)-(3j+6) ≥ 1`, if
 `(3·Kf j)^d ≤ H^(n+3j+6)` then `M^d ≤ 3^(j+2)·H^(j+2)`. -/
 theorem maxform_large_height_formal (j : ℕ) {n : ℕ} (hn : 2 ≤ n)

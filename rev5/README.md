@@ -41,17 +41,18 @@ sums", which is not in the repository.  From it:
   (`small_preimage_explicit_j`, `image_odd_explicit_j`, `image_even_explicit_j`,
   `preimage_unique_explicit_j`); and a computable decoder `tailDecode : ℚ → Option (ℚ × ℚ)` with
   its correctness theorems (`tailDecode_sound`, `tailDecode_complete`, `tailDecode_spec`).
-* **`Decode5OAI`** (imports `Decode5` and OpenAI's theorem; 50 theorems, namespace
+* **`Decode5OAI`** (imports `Decode5` and OpenAI's theorem; 52 theorems, namespace
   `Decode007.Formal`).  `abcMax_formal : AbcMax j (Kf j)` with
   `Kf j = cutoff (1/(j+1)) = 3 ^ 2 ^ 2 ^ (3 · 2 ^ (3200000 (j+3)))`; `Kf j ≤ tower 6 (10^15 (j+2))`,
   the threshold of Theorem A of the manuscript (`Kf_le_tower`, `abcMax_theoremA`); and
   `tower 3 (12j + 90) < Kf j`, so the constants of hypothesis (A) of revision 4 are **not**
   implied (`Kf_gt_announced`).  All theorems of `Decode5` and the generic theorems of revision 4
   are then instantiated without hypothesis, e.g. `eps_one_real_formal`, `eps_one_real_theoremA`,
-  `maxform_main_case_formal`, `maxform_bound_formal`, `image_iff_box_formal`,
+  `maxform_main_case_formal`, `maxform_bound_formal`, `maxform_cancelled_rat_formal`,
+  `image_iff_box_formal`,
   `image_odd_formal_j`, `preimage_unique_formal_j`, `tailDecode_formal`.  In the range of
-  hypothesis (I) (odd `n ≥ T_6(421)`), `injective_low_height_formal` gives uniqueness for heights
-  below `2^⌊(n-10)/2⌋` without any hypothesis, and `decode_formal` gives decoding of all values
+  hypothesis (I) (odd `n ≥ T_6(421)`), `injective_low_height_formal` gives, without any
+  hypothesis, the uniqueness of the preimage of every value of height below `2^⌊(n-10)/2⌋`, and `decode_formal` gives decoding of all values
   under (I) alone.
 
 Hypothesis (I) itself, with its explicit threshold `T_6(421)`, is not removed; see the note,
@@ -59,7 +60,11 @@ Section 9.  By an argument that is checked by hand and is not formalised here (t
 Theorem 9.2), two further Lean theorems of openai/math,
 `OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception` and
 `OAI.NumberTheory.Vojta.Unbounded.Four.curve_degree_bound`, give the injectivity of
-`x^n + 3 y^n` for all odd `n` above a threshold that their statements do not let one compute.
+`x^n + 3 y^n` for all odd `n` above a threshold.  The degree bound of the second theorem is an
+explicit function, but the threshold also depends on the constant of the height inequality of the
+first, which its statement only asserts to exist; so the statements do not let one compute the
+threshold.  An explicit value of that constant, at most `T_6(421)/2`, would give hypothesis (I) as
+stated.
 With `OAI_FOUR=1` this package fetches and compiles these two theorems and checks their axioms
 and the challenge file of the first (step 10 below).  The thresholds are towers, and no bound here
 can be used in a computation.
@@ -108,7 +113,7 @@ theorems checked in step 10; no human has reviewed the proofs of any of these Le
 10. with `OAI_FOUR=1`: `AuditFour.lean` prints the statements and the axioms of
     `minimal_four_term_exception` and `curve_degree_bound` (each must be within the three standard
     axioms), and `tools/compare_challenge.py --four` compares the challenge file of the first with
-    the solution module (55 definitions and the theorem, with `pp.all`).
+    the solution module (55 definitions, six instances and the theorem, with `pp.all`).
 
 The times and the memory of the recorded runs are given in `logs/README.md`.
 

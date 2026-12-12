@@ -7,8 +7,10 @@
 With --four the same check is made for the four-term theorem `minimal_four_term_exception`
 (solution module `OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException`, challenge file
 `ComparatorChallenges/MinimalFourTermException.lean`, fetched only with OAI_FOUR=1): the 55
-definitions of the challenge file (its instances are not named and are not printed) and the type
-of its one theorem.
+definitions of the challenge file, its six instances (declared without names; Lean names them
+`instFieldK`, `instCharZeroK`, `Curve.instFieldFn`, `Curve.instAlgebraKFn`,
+`Curve.instAlgebraCoordRingFn`, and the local instance `Effective.realCharZero`), whose bodies
+the printed definitions refer to only by name, and the type of its one theorem.
 
 OpenAI's repository states the theorems of `OAI.NumberTheory.ABC.Effective.Main` a second time,
 with `sorry` proofs, in `ComparatorChallenges/EffectiveABC.lean`; its comparator (which needs
@@ -48,6 +50,9 @@ DEFS_FOUR = (
         "Curve.coordinateFractionField", "Curve.\u03c7", "Curve.f", "Place", "Divisor", "deg",
         "space", "ell", "genus", "marks", "Num", "hgt", "rad", "Curve.g", "Curve.r", "Box", "bad",
         "exceptional", "equation", "Closed", "Estimate", "Forced", "Smallest", "CanCompute"]])
+INSTS_FOUR = [F4 + "." + d for d in [
+    "instFieldK", "instCharZeroK", "Curve.instFieldFn", "Curve.instAlgebraKFn",
+    "Curve.instAlgebraCoordRingFn"]] + [T + ".Effective.realCharZero"]
 THMS_FOUR = [V + ".Unbounded.minimal_four_term_exception"]
 MODULES_FOUR = {"solution": "OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException",
                 "challenge": "ComparatorChallenges.MinimalFourTermException"}
@@ -62,8 +67,9 @@ def source(module, defs, thms):
 
 def main():
     args = sys.argv[1:]
+    insts = []
     if args and args[0] == "--four":
-        defs, thms, modules = DEFS_FOUR, THMS_FOUR, MODULES_FOUR
+        defs, insts, thms, modules = DEFS_FOUR, INSTS_FOUR, THMS_FOUR, MODULES_FOUR
         args = args[1:]
     else:
         defs = ["%s.%s" % (NS, d) for d in DEFS]
@@ -75,7 +81,7 @@ def main():
     for key, module in modules.items():
         path = os.path.join(out, "Print_%s.lean" % key)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(source(module, defs, thms))
+            f.write(source(module, defs + insts, thms))
         r = subprocess.run(["lake", "env", "lean", path], capture_output=True, text=True)
         texts[key] = r.stdout + r.stderr
         with open(os.path.join(out, "print_%s.txt" % key), "w", encoding="utf-8") as f:
@@ -91,9 +97,12 @@ def main():
             "challenge", "solution"))
         print("the printed statements differ")
         return 1
-    print("challenge and solution print identical statements (%d definitions, %d theorems, "
-          "%d lines; the outputs are in OUTDIR)" % (len(defs), len(thms),
-                                                         len(texts["solution"].splitlines())))
+    counts = "%d definitions, " % len(defs)
+    if insts:
+        counts += "%d instances, " % len(insts)
+    print("challenge and solution print identical statements (%s%d theorems, "
+          "%d lines; the outputs are in OUTDIR)" % (counts, len(thms),
+                                                    len(texts["solution"].splitlines())))
     return 0
 
 
