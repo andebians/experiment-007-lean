@@ -1,0 +1,61 @@
+== 1. collisions, max(|a|,|b|,q) <= 30 ==
+n=3: 92201 pairs, 87621 values, 3958 values with >= 2 preimages; least height 2: z=-2 from (-5/4, -1/4), (1, -1)
+n=5: 92201 pairs, 92201 values, 0 values with >= 2 preimages
+n=7: 92201 pairs, 92201 values, 0 values with >= 2 preimages
+== 2. least height H(z) at max(|a|,|b|,q) = M ==
+n=5 (guaranteed for large heights: H >= M^e / const with e = none at level j = 0, e -> 2 as j grows)
+  M=2: H=8 at (-1,-1,2), log H/log M=3.000
+  M=4: H=64 at (-3,1,4), log H/log M=3.000
+  M=8: H=256 at (-7,-3,8), log H/log M=2.667
+  M=16: H=8192 at (-7,-3,16), log H/log M=3.250
+  M=30: H=67311 at (-30,3,19), log H/log M=3.269
+n=6 (guaranteed for large heights: H >= M^e / const with e = none at level j = 0, e -> 3 as j grows)
+  M=2: H=16 at (-1,-1,2), log H/log M=4.000
+  M=4: H=1024 at (-3,-3,4), log H/log M=5.000
+  M=8: H=65536 at (-7,-5,8), log H/log M=5.333
+  M=16: H=4194304 at (-15,-11,16), log H/log M=5.500
+  M=30: H=60750000 at (-27,-19,30), log H/log M=5.269
+n=7 (guaranteed for large heights: H >= M^e / const with e = 1/2 at level j = 0, e -> 4 as j grows)
+  M=2: H=32 at (-1,-1,2), log H/log M=5.000
+  M=4: H=512 at (-1,3,4), log H/log M=4.500
+  M=8: H=16384 at (-8,4,5), log H/log M=4.667
+  M=16: H=1048576 at (-9,-5,16), log H/log M=5.000
+  M=30: H=13981056 at (-30,28,11), log H/log M=4.837
+n=8 (guaranteed for large heights: H >= M^e / const with e = 1 at level j = 0, e -> 5 as j grows)
+  M=2: H=64 at (-1,-1,2), log H/log M=6.000
+  M=4: H=16384 at (-3,-3,4), log H/log M=7.000
+  M=8: H=2399557 at (-8,-3,7), log H/log M=7.065
+  M=16: H=137595091 at (-16,-13,7), log H/log M=6.759
+  M=30: H=13389898752 at (-30,-6,7), log H/log M=6.856
+n=9 (guaranteed for large heights: H >= M^e / const with e = 3/2 at level j = 0, e -> 6 as j grows)
+  M=2: H=128 at (-1,-1,2), log H/log M=7.000
+  M=4: H=8192 at (-3,1,4), log H/log M=6.500
+  M=8: H=4194304 at (-3,1,8), log H/log M=7.333
+  M=16: H=102271073 at (-13,15,16), log H/log M=6.652
+  M=30: H=10497600000 at (-6,7,30), log H/log M=6.784
+== 3. two branches at j = 0 with K = 1 ==
+n=7: 92201 pairs, 0 violations
+n=9: 92201 pairs, 0 violations
+== 4. threshold_lower_bound example ==
+n=2..12: (1/2)^n + 3(1/2)^n = 2^(2-n), height 2^(n-2): ok
+== 5. exponent of H in the radical branch: M <= 3^((j+2)/d) H^((j+2)/d) ==
+n   j=0 j=1 j=2 j=3 j=4 j=5   limit
+4   -      -      -      5      3      7/3     1
+5   -      3      4/3    1      6/7    7/9     1/2
+6   -      1      2/3    5/9    1/2    7/15    1/3
+7   2      3/5    4/9    5/13   6/17   1/3     1/4
+8   1      3/7    1/3    5/17   3/11   7/27    1/5
+9   2/3    1/3    4/15   5/21   2/9    7/33    1/6
+10  1/2    3/11   2/9    1/5    3/16   7/39    1/7
+11  2/5    3/13   4/21   5/29   6/37   7/45    1/8
+12  1/3    1/5    1/6    5/33   1/7    7/51    1/9
+== 6. thresholds, compared by their fourfold base-2 logarithm log2^(4) ==
+j=0: announced T_3(90): log2^(4) = log2(90) = 6.492
+     formal Kf_0 = 3^(2^(2^(3*2^9600000))): log2^(4) = 9600000 + log2(3) + (less than 2^-9600000) = 9600001.585
+     paper tow_6(2*10^15): log2^(4) = 2^(2^(2*10^15))
+j=1: announced T_3(102): log2^(4) = log2(102) = 6.672
+     formal Kf_1 = 3^(2^(2^(3*2^12800000))): log2^(4) = 12800000 + log2(3) + (less than 2^-12800000) = 12800001.585
+     paper tow_6(3*10^15): log2^(4) = 2^(2^(3*10^15))
+j=3: announced T_3(126): log2^(4) = log2(126) = 6.977
+     formal Kf_3 = 3^(2^(2^(3*2^19200000))): log2^(4) = 19200000 + log2(3) + (less than 2^-19200000) = 19200001.585
+     paper tow_6(5*10^15): log2^(4) = 2^(2^(5*10^15))

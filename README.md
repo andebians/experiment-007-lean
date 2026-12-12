@@ -5,6 +5,13 @@ This repository holds the formal proofs and the numerical tests of experiment 00
 "A conditional height bound for preimages of (x, y) ↦ x^n + 3y^n" (certXiv record
 certxiv:2612.00058).  Revision 4 of the note (10 December 2026) refers to it.
 
+**Revision 5 (12 December 2026)** adds the subdirectory [`rev5/`](rev5/README.md), a separate Lake
+package with its own toolchain (Lean 4.34.1).  It derives bounds without hypothesis (A) from the
+formal effective abc theorem `log_radical_bound` that OpenAI released on 11 December 2026 in
+[openai/math](https://github.com/openai/math), and checks them with its own `rev5/verify.sh`.
+Everything below describes the root package of revisions 2 to 4, which revision 5 does not
+change.
+
 The results are conditional.  They assume two statements that were announced without proof in
 December 2026 and whose Lean versions are in the public mirror
 [riccardobrasca/statements_12_07](https://github.com/riccardobrasca/statements_12_07) at commit
