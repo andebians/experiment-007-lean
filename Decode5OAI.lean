@@ -1,7 +1,7 @@
 /-
 Experiment 007, revision 5: discharging the maximum-form hypothesis with the formal effective abc
 result of the OpenAI repository `openai/math` (commit 0a7d702ba75db81ba09de7600adeefcd637588c1,
-file `lean/OAI/NumberTheory/ABC/Effective/Main.lean`, fetched and checked by `tools/fetch_oai.sh`).
+file `lean/OAI/NumberTheory/ABC/Effective/Main.lean`, bundled under `OAI/` and checked by `verify_abc.py`).
 
 The only upstream theorem used is
 
@@ -21,7 +21,7 @@ threshold `tow_6(10^15 N)`, `N = 1 + ⌈1/ε⌉`, of Theorem A of the manuscript
 for `ε = 1/(j+1)`; so the formal theorem implies the inequality of Theorem A in maximum form for
 these `ε` (`abcMax_theoremA`).  The formal threshold is far larger than the constant
 `T_3(12 j + 90)` of the statement announced on 7 December 2026 (hypothesis A of revision 4), which
-is NOT implied: the comparison `Kf j > tower 3 (12 j + 90)` is in `Kf_gt_announced`.
+this comparison alone does not establish. The comparison `Kf j > tower 3 (12 j + 90)` is in `Kf_gt_announced`.
 
 No `sorry`, no axioms of our own.
 -/

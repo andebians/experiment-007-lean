@@ -4,10 +4,10 @@
     python3 verify_generated.py
 
 Decode/Audit.lean (tools/gen_audit.py) prints the axioms of every theorem of the library `Decode`;
-DecodeUpstream/Bridge.lean and DecodeUpstream/Audit.lean (tools/gen_bridge.py) restate every such
+DecodeUpstream/Bridge.lean.txt and DecodeUpstream/Audit.lean.txt (tools/gen_bridge.py) restate every such
 theorem with the announced hypotheses and print their axioms.  This script runs both generators on
 the five proof files, in this process, and compares their output with the files in the
-repository.  Python standard library only; nothing is written.  Exit status 0 iff all three
+repository.  Python standard library only; nothing is written.  Exit status 0 iff all four
 files are identical to the output of the generators.
 """
 import sys
@@ -22,15 +22,16 @@ import runpy  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODS = ["Decode/Height.lean", "Decode/Sharp.lean", "Decode/SharpReal.lean",
         "Decode/Decoding.lean", "Decode/Tail.lean"]
-CASES = [("Decode/Audit.lean", "tools/gen_audit.py", []),
-         ("DecodeUpstream/Bridge.lean", "tools/gen_bridge.py", ["bridge"]),
-         ("DecodeUpstream/Audit.lean", "tools/gen_bridge.py", ["audit"])]
+CASES = [("Audit5.lean", "tools/gen_audit5.py", []),
+         ("Decode/Audit.lean", "tools/gen_audit.py", []),
+         ("DecodeUpstream/Bridge.lean.txt", "tools/gen_bridge.py", ["bridge"]),
+         ("DecodeUpstream/Audit.lean.txt", "tools/gen_bridge.py", ["audit"])]
 
 
 def generate(script, args):
     buf = io.StringIO()
     saved, cwd = sys.argv, os.getcwd()
-    sys.argv = [script] + args + MODS
+    sys.argv = [script] + args + ([] if script.endswith("gen_audit5.py") else MODS)
     os.chdir(HERE)
     try:
         with contextlib.redirect_stdout(buf):

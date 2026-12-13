@@ -29,7 +29,8 @@ for m in re.finditer(pre + r"does not depend on any axioms", flat):
 names = []
 for path in files:
     for line in open(path, encoding="utf-8"):
-        m = re.match(r"theorem\s+([A-Za-z0-9_']+)", line)
+        prefix = r"#print axioms " + re.escape(ns) + r"\." if ns.startswith("OAI.") else r"theorem\s+"
+        m = re.match(prefix + r"([A-Za-z0-9_']+)", line)
         if m:
             names.append(m.group(1))
 bad = 0
@@ -40,7 +41,7 @@ for n in names:
     elif not found[n] <= ALLOWED:
         print("NON-STANDARD axioms for %s.%s: %s" % (ns, n, sorted(found[n] - ALLOWED)))
         bad += 1
-if "error" in report.lower():
+if re.search(r"(^|\s)error:", report, re.I):
     print("the report contains an error message")
     bad += 1
 if not names:

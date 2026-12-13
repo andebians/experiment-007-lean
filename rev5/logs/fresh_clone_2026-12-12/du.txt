@@ -1,3 +1,0 @@
-8.9G	.lake
-448M	<Mathlib cache directory>
-5.6M	oai

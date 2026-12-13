@@ -7,7 +7,7 @@ definitions.
     python3 tools/gen_audit5.py > Audit5.lean
 
 verify.sh checks that Audit5.lean is up to date and checks its output with
-../tools/check_axioms.py.
+tools/check_axioms.py.
 """
 import re
 import sys
