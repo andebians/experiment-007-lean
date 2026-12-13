@@ -1,4 +1,26 @@
-# Experiment 007 — conditional height bounds and decoding, in Lean 4 (revision 4)
+# Experiment 007 · certXiv v3 replay candidate
+
+[Height Bounds for Preimages of (x, y) ↦ xⁿ + 3yⁿ from a Formal Effective abc Theorem](https://github.com/andebians/math-experiments/tree/7f092ee678250cd622b11b7221589cb102d3e9e50250fe1e9c2510788819e7f3/experiments/007) · manuscript revision 5 · [certXiv record](https://certxiv.org/abs/certxiv:2612.00058)
+
+This branch pins the inputs for a default Lake build in [rev5](rev5/). The configuration selects that project explicitly. Its default targets Decode5 and Decode5OAI compile the earlier Decode proof files as dependencies and connect the new height bounds to the formal effective abc theorem. The separate root project remains available for the older versions. See [revision 5](rev5/README.md) for precise statements, limits, and instructions for the larger independent audit.
+
+From the repository root, check the included inputs and build with Lean 4.34.1 and the pinned Mathlib dependencies.
+
+```sh
+(cd rev5/oai && shasum -a 256 -c REPLAY.sha256)
+(cd rev5 && lake build)
+python3 -B verify_generated.py
+python3 -B verify_numerics.py
+python3 -B rev5/code/check_maxform.py
+```
+
+The [569 Lean sources](rev5/oai/OAI/) and [Apache 2.0 licence](rev5/oai/LICENSE) are byte-for-byte copies from [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1), checked against [the original manifest](rev5/tools/oai_manifest.sha256). The two comparator challenge inputs are only for comparing statements in the separate audit. They are outside the proof dependencies. The main branch fetches these sources on demand. Here the default build has the complete effective abc proof inputs from the start.
+
+The four-term argument for eventual injectivity is a written deduction. Its additional upstream sources are fetched only by the extended audit. The default build does not certify that argument or establish the announced explicit injectivity threshold. The archived build and kernel logs describe earlier runs. A new certXiv verification result requires a successful replay of this commit.
+
+## Earlier project documentation
+
+### Experiment 007 — conditional height bounds and decoding, in Lean 4 (revision 4)
 
 This repository holds the formal proofs and the numerical tests of experiment 007 of
 [andebians/math-experiments](https://github.com/andebians/math-experiments/tree/main/experiments/007),
