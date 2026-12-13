@@ -16,8 +16,8 @@ Libraries:
 * `Decode5`: the new results, proved from a generic maximum-form abc statement `AbcMax j K`.
   Imports Mathlib and `Decode` only.
 * `OAI`: the transitive import closure of `OAI.NumberTheory.ABC.Effective.Main` of `openai/math`
-  (569 files), byte-identical copies placed in `oai/` by `tools/fetch_oai.sh`, which checks them
-  against `tools/oai_manifest.sha256`.  They are not committed to this repository.
+  (569 files), bundled in `oai/` for a clean build and checked against `tools/oai_manifest.sha256`
+  by `../verify_rev5.py`. The extended audit fetches its own inputs.
 * `Decode5OAI`: discharges `AbcMax j K` (and with it the multiplicative `AbcPow j K` of
   revision 4) with the theorem `log_radical_bound` of that closure, and states the
   unconditional consequences.
@@ -74,3 +74,14 @@ this package. -/
 lean_lib ComparatorChallengesFour where
   srcDir := "oai"
   roots := #[`ComparatorChallenges.MinimalFourTermException]
+
+/-- Print statements, axioms and decoder examples in the default replay log. -/
+@[default_target]
+lean_lib Audit5 where
+  roots := #[`Audit5]
+
+/-- Improved sufficient cutoffs from the same effective abc theorem. -/
+@[default_target]
+lean_lib Cutoffs where
+  roots := #[`Cutoffs]
+  leanOptions := #[⟨`relaxedAutoImplicit, false⟩]

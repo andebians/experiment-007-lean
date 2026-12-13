@@ -1,6 +1,6 @@
 # Experiment 007, revision 5 — the maximum form of OpenAI's formal effective abc theorem
 
-This directory is a separate Lake package.  It holds the Lean development of revision 5 of the
+This directory is a separate Lake package. The replay checkout includes the 569 effective abc sources and licence. Its default build also checks Audit5 and the revision 6 results in Cutoffs.lean. The historical audit below uses a separate checkout because it replaces the contents of oai/.  It holds the Lean development of revision 5 of the
 note of experiment 007
 ([andebians/math-experiments, `experiments/007`](https://github.com/andebians/math-experiments/tree/main/experiments/007)).
 The package of revisions 2 to 4 at the root of this repository is not changed: its toolchain
@@ -45,8 +45,7 @@ sums", which is not in the repository.  From it:
   `Decode007.Formal`).  `abcMax_formal : AbcMax j (Kf j)` with
   `Kf j = cutoff (1/(j+1)) = 3 ^ 2 ^ 2 ^ (3 · 2 ^ (3200000 (j+3)))`; `Kf j ≤ tower 6 (10^15 (j+2))`,
   the threshold of Theorem A of the manuscript (`Kf_le_tower`, `abcMax_theoremA`); and
-  `tower 3 (12j + 90) < Kf j`, so the constants of hypothesis (A) of revision 4 are **not**
-  implied (`Kf_gt_announced`).  All theorems of `Decode5` and the generic theorems of revision 4
+  `tower 3 (12j + 90) < Kf j`, so this comparison alone does not establish the constants of hypothesis (A) (`Kf_gt_announced`).  All theorems of `Decode5` and the generic theorems of revision 4
   are then instantiated without hypothesis, e.g. `eps_one_real_formal`, `eps_one_real_theoremA`,
   `maxform_main_case_formal`, `maxform_bound_formal`, `maxform_cancelled_rat_formal`,
   `image_iff_box_formal`,
@@ -144,5 +143,4 @@ files of openai/math, the Mathlib packages and the Mathlib cache.
 | `code/`, `expected/` | numerical test program and its recorded output |
 | `logs/` | logs of the recorded runs |
 
-The files of openai/math are licensed under the Apache License 2.0.  They are fetched into `oai/`
-by `tools/fetch_oai.sh` and are not part of this repository.
+The files of openai/math are licensed under the Apache License 2.0.  The extended audit fetches them into `oai/` with `tools/fetch_oai.sh`.

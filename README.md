@@ -1,22 +1,40 @@
-# Experiment 007 · certXiv v3 replay candidate
+# Experiment 007 · Lean replay for manuscript revision 6
 
-[Height Bounds for Preimages of (x, y) ↦ xⁿ + 3yⁿ from a Formal Effective abc Theorem](https://github.com/andebians/math-experiments/tree/7f092ee678250cd622b11b7221589cb102d3e9e50250fe1e9c2510788819e7f3/experiments/007) · manuscript revision 5 · [certXiv record](https://certxiv.org/abs/certxiv:2612.00058)
+The [revision 5 candidate](https://github.com/andebians/experiment-007-lean/tree/2896fc7fd0ebd5656e16141eb0e4c5e9af29168f) supplied the complete effective abc sources. This revision keeps both proof targets, adds the axiom and statement report to the default build, and proves two improved sufficient cutoffs in [Cutoffs.lean](rev5/Cutoffs.lean).
 
-This branch pins the inputs for a default Lake build in [rev5](rev5/). The configuration selects that project explicitly. Its default targets Decode5 and Decode5OAI compile the earlier Decode proof files as dependencies and connect the new height bounds to the formal effective abc theorem. The separate root project remains available for the older versions. See [revision 5](rev5/README.md) for precise statements, limits, and instructions for the larger independent audit.
+## What the evidence covers
 
-From the repository root, check the included inputs and build with Lean 4.34.1 and the pinned Mathlib dependencies.
+| Checkout | Evidence and scope |
+| --- | --- |
+| `15fe6bb5db` | The 15 declaration records supplied for the v3 review concern the earlier conditional theory. In particular `decode` takes HypA and HypI. |
+| `87a37b5f0a8a` | The root build and Python checks passed. Automatic discovery also built rev5, where the upstream Main.lean was absent. The [author logs](rev5/logs/fresh_clone_final_2026-12-12/) describe a separate fetched checkout at b091ecf. |
+| `2896fc7fd0eb` | The three Python checks passed per the experiment record. Bundling 569 files enabled a clean build. A Python pass supplies no kernel evidence. |
+| This candidate | Use the exact commit printed below when recording a replay. No certXiv tier is asserted. |
+
+## Clean checkout
+
+Run these commands from the root with elan, Python 3.12 and access to the pinned Mathlib dependencies.
 
 ```sh
-(cd rev5/oai && shasum -a 256 -c REPLAY.sha256)
-(cd rev5 && lake build)
+set -eu
+git rev-parse HEAD
 python3 -B verify_generated.py
 python3 -B verify_numerics.py
-python3 -B rev5/code/check_maxform.py
+python3 -B verify_rev5.py
+cd rev5
+lake exe cache get
+lake build
+lake env leanchecker Decode Decode5 Decode5OAI Cutoffs Audit5 OAI
 ```
 
-The [569 Lean sources](rev5/oai/OAI/) and [Apache 2.0 licence](rev5/oai/LICENSE) are byte-for-byte copies from [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1), checked against [the original manifest](rev5/tools/oai_manifest.sha256). The two comparator challenge inputs are only for comparing statements in the separate audit. They are outside the proof dependencies. The main branch fetches these sources on demand. Here the default build has the complete effective abc proof inputs from the start.
+The last Python check verifies the 569 files plus licence against the original manifest and compares the full maxform test output. The kernel command replays the project modules and bundled OAI closure. It trusts cached Mathlib. The [Lean configuration](certxiv.json) selects rev5, which builds the six shared Decode modules with Lean 4.34.1. The old root project has a different toolchain.
 
-The four-term argument for eventual injectivity is a written deduction. Its additional upstream sources are fetched only by the extended audit. The default build does not certify that argument or establish the announced explicit injectivity threshold. The archived build and kernel logs describe earlier runs. A new certXiv verification result requires a successful replay of this commit.
+* [Decoder](rev5/Decode5/Decoder.lean) gives soundness for odd exponents. [The bridge](rev5/Decode5OAI.lean) supplies `Formal.tailDecode_formal` with explicit exponent and height restrictions. General uniqueness at the announced threshold still needs HypI.
+* [Audit5](rev5/Audit5.lean) displays theorem types and axiom dependencies. Its compiled evaluations illustrate outputs. They do not prove completeness.
+* [Cutoffs](rev5/Cutoffs.lean) proves `AbcMax (j+1) (Kf j)` and the level-zero bound using η = 2/5, including strict comparisons with the original cutoffs. No claim of optimality follows.
+* Run the extended [revision 5 audit](rev5/README.md) in a **separate checkout**. It repopulates oai/ with comparison files and optionally 385 more sources. The four-term application remains a written argument. The upstream comparator is outside both checks.
+
+The bundled [sources](rev5/oai/OAI/) and [licence](rev5/oai/LICENSE) come from [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) under Apache 2.0.
 
 ## Earlier project documentation
 
@@ -137,7 +155,7 @@ altered copies of them (a line that mentions `sorry` or an error, a missing succ
 `sorryAx` or an axiom of the author's own in the axiom report, a missing theorem, a changed
 statement); each checker must pass on the outputs and reject every altered copy.
 
-**certXiv replay.**  `certxiv.json` lists the two Python checks `verify_generated.py` and
+**Historical revision 4 replay only.**  `certxiv.json` lists the two Python checks `verify_generated.py` and
 `verify_numerics.py`; both use only the Python standard library and write nothing.  certXiv's
 submission guide (https://certxiv.org/submit, read on 10 December 2026) says that such checks run
 on Python 3.12, without network, in a read-only sandbox with 512 MB of memory.  They were not run
